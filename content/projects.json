@@ -9,7 +9,10 @@
     "building": "An applied AI system that turns the SCW framework into adaptive feedback for people working under pressure, starting with medical education.",
     "stage": "In active development as part of ContextWell Lab.",
     "publishStatus": "published",
-    "related": {"initiative":"contextwell","publication":null},
+    "related": {
+      "initiative": "contextwell",
+      "publication": null
+    },
     "outputType": "Applied AI system"
   },
   {
@@ -22,7 +25,10 @@
     "building": "A conceptual framework, presented at AAAI/ACM AIES 2025, intended to inform how agency-preserving AI systems get designed and evaluated.",
     "stage": "Published and presented; being extended into applied design guidance.",
     "publishStatus": "published",
-    "related": {"initiative":null,"publication":"aies-2025"},
+    "related": {
+      "initiative": null,
+      "publication": "aies-2025"
+    },
     "outputType": "Research framework"
   }
 ]
