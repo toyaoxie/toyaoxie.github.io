@@ -123,6 +123,7 @@ async function renderHomepage() {
 const NEWS_CATEGORY_STYLE = {
   'Speaking':             { cls: 'cat-speaking',    icon: 'fa-microphone-lines' },
   'Publication':          { cls: 'cat-publication', icon: 'fa-book-open' },
+  'Creative Work':        { cls: 'cat-entrepreneur', icon: 'fa-film' },
   'Recognition':          { cls: 'cat-recognition', icon: 'fa-award' },
   'Academic Service':     { cls: 'cat-academic',    icon: 'fa-graduation-cap' },
   'Research':             { cls: 'cat-research',    icon: 'fa-flask' },

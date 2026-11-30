@@ -1,31 +1,16 @@
 {
-  "heroHeadline": "Exploring how <em>context</em> shapes human capacity.",
-  "heroDescription": "I work at the intersection of public health, human capacity, context and AI.",
-  "heroButtonLabel": "Explore what I'm building",
+  "heroHeadline": "I study how humans live with complexity — and <em>make things</em> that help us see it differently.",
+  "heroDescription": "My work moves between research, systems design, writing and multimedia: from contextual well-being and AI governance to poetry and film.",
+  "heroButtonLabel": "Explore my research & projects",
   "heroButtonLink": "/build.html",
-  "territoryLine": "How context shapes human capacity.",
+  "territoryLine": "Curiosity is a method. Making is a way of thinking.",
   "featuredInitiative": "contextwell",
-  "featuredProjects": [
-    "ai-contextual-framework",
-    "contextwell-system"
-  ],
-  "featuredPublications": [
-    "who-bulletin-2025",
-    "aies-2025"
-  ],
+  "featuredProjects": ["ai-contextual-framework", "contextwell-system"],
+  "featuredPublications": ["who-bulletin-2025", "aies-2025"],
   "currently": [
-    {
-      "title": "PhD Research",
-      "meta": "School of Medicine, University College Dublin"
-    },
-    {
-      "title": "ContextWell Lab",
-      "meta": "founder & director"
-    },
-    {
-      "title": "Associate Editor",
-      "meta": "ECIS 2026 (invited)"
-    }
+    {"title":"PhD Research","meta":"School of Medicine, University College Dublin"},
+    {"title":"ContextWell Lab","meta":"founder & director"},
+    {"title":"Digital Multimedia","meta":"writing, film and independent creative practice"}
   ],
-  "buildIntro": "Researching how context shapes human capability in AI-mediated environments."
+  "buildIntro": "I research how context shapes human capacity, well-being and decision-making in an increasingly intelligent world. Through ContextWell Lab, I translate ideas into frameworks, tools and applied experiments."
 }
