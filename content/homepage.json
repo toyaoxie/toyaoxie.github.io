@@ -5,13 +5,43 @@
   "heroButtonLink": "/build.html",
   "territoryLine": "Research deeply. Think across systems. Build what does not yet exist.",
   "featuredInitiative": "contextwell",
-  "featuredProjects": ["contextcomm", "contextwell-system", "gates-governance"],
-  "featuredPublications": ["who-bulletin-2025", "aies-2025"],
-  "currently": [
-    {"title":"ContextWell Lab","meta":"Founder · Research, innovation and applied AI"},
-    {"title":"ContextComm","meta":"Product strategy, simulation design and technical build"},
-    {"title":"GATES","meta":"AI governance research for health systems"},
-    {"title":"PhD Research","meta":"School of Medicine, University College Dublin"}
+  "featuredProjects": [
+    "wellbeing-builder",
+    "contextcomm",
+    "unstuck-communication-coach",
+    "pure-light-dharma-sanctuary",
+    "contextwell-system",
+    "gates-governance"
   ],
-  "buildIntro": "I lead research-to-product work: identifying consequential problems, building the evidence base, shaping product strategy and translating ideas into usable systems. My work spans healthcare communication, human-centred AI, well-being and responsible governance."
+  "featuredPublications": [
+    "who-bulletin-2025",
+    "aies-2025"
+  ],
+  "currently": [
+    {
+      "title": "ContextWell Lab",
+      "meta": "Founder · Evidence-informed research and product development"
+    },
+    {
+      "title": "Wellbeing Builder",
+      "meta": "Evidence base · Framework · Product seed"
+    },
+    {
+      "title": "ContextComm",
+      "meta": "Healthcare communication simulation derived from the Wellbeing Builder line"
+    },
+    {
+      "title": "Unstuck",
+      "meta": "Multilingual AI communication coach"
+    },
+    {
+      "title": "Pure Light Dharma Sanctuary",
+      "meta": "Multilingual digital Dharma platform"
+    },
+    {
+      "title": "GATES",
+      "meta": "AI governance research for health systems"
+    }
+  ],
+  "buildIntro": "I build an evidence-to-product pipeline: developing research foundations, translating findings into design principles and product concepts, and building practical digital applications. The portfolio spans contextual well-being, healthcare communication, everyday communication support, digital spiritual practice and responsible AI governance."
 }
