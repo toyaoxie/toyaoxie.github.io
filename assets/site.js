@@ -121,7 +121,7 @@ function miniNewsHTML(news, limit) {
 }
 
 function portfolioCardHTML(item) {
-  return `<article class="portfolio-card"><a class="portfolio-card-main" href="/projects/${safeSlug(item.slug)}/"><div class="portfolio-card-top"><span class="portfolio-card-type">${esc(item.outputType || 'Project')}</span><span class="portfolio-card-status">${esc(item.status || '')}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary || '')}</p><span class="portfolio-card-link">Explore case study →</span></a>${item.engage ? `<a class="portfolio-engage" href="${engageHref('', item.slug)}"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Open to: ${esc(item.engage)}</a>` : ''}</article>`;
+  return `<article class="portfolio-card"><a class="portfolio-card-main" href="/projects/${safeSlug(item.slug)}/"><div class="portfolio-card-top"><span class="portfolio-card-type">${esc(item.outputType || 'Project')}</span><span class="portfolio-card-status">${esc(item.status || '')}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary || '')}</p><span class="portfolio-card-link">Explore case study →</span></a>${item.engage ? `<a class="portfolio-engage" href="${engageHref('', item.slug)}"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Collaboration: ${esc(item.engage)}</a>` : ''}</article>`;
 }
 
 const BUILD_GROUPS = {
@@ -164,9 +164,9 @@ function relatedHTML(item, kind) {
 
 function detailCTAHTML(item, kind) {
   if (kind === 'projects') {
-    return `<aside class="detail-cta"><p class="section-label">Work on this together</p><h3>${item.engage ? `Open to: ${esc(item.engage)}` : 'Interested in this work?'}</h3><p>Tell me what you are trying to achieve. I will reply with whether and how we can work together.</p><a class="btn btn-primary" href="${engageHref('', item.slug)}">Start a conversation →</a></aside>`;
+    return `<aside class="detail-cta"><p class="section-label">Interested in this work?</p><h3>I'd be glad to talk about it.</h3><p>Whether you are hiring, researching something similar or exploring a collaboration, feel free to get in touch.</p><a class="btn btn-primary" href="${engageHref('', item.slug)}">Get in touch →</a></aside>`;
   }
-  return `<aside class="detail-cta"><p class="section-label">Work with me</p><h3>Research, product strategy, responsible AI, speaking.</h3><p>See the ways organisations work with me, or get new essays and updates by email.</p><div class="btn-row"><a class="btn btn-primary" href="/work-with-me.html">Ways to work together →</a><a class="btn btn-outline" href="https://toyaoxie.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe</a></div></aside>`;
+  return `<aside class="detail-cta"><p class="section-label">Stay in touch</p><h3>Open to new roles and collaborations.</h3><p>Get new essays and updates by email, or say hello.</p><div class="btn-row"><a class="btn btn-primary" href="/work-with-me.html">Work with me →</a><a class="btn btn-outline" href="https://toyaoxie.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe</a></div></aside>`;
 }
 
 function detailHTML(kind, item) {
@@ -300,18 +300,16 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && document
       if (!form.reportValidity()) return;
       const f = form.elements;
       const to = form.dataset.to;
-      const subject = `[Enquiry] ${f.type.value} — ${f.org.value || f.name.value}`;
+      const subject = `${f.type.value} — ${f.org.value || f.name.value}`;
+      const val = n => (f[n] && f[n].value ? f[n].value.trim() : '');
       const body = [
-        `Name: ${f.name.value}`,
-        `Organisation: ${f.org.value}`,
-        `Role: ${f.role.value}`,
-        `Type of work: ${f.type.value}`,
-        `Budget range: ${f.budget.value}`,
-        `Timeline: ${f.timeline.value}`,
+        `Name: ${val('name')}`,
+        val('org') ? `Organisation: ${val('org')}` : '',
+        `About: ${val('type')}`,
         project ? `Project: ${project}` : '',
         '',
-        f.message.value,
-      ].filter(l => l !== null).join('\n');
+        val('message'),
+      ].filter((l, i) => l !== '' || i === 4).join('\n');
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const note = document.getElementById('enquiryNote');
       if (note) note.hidden = false;

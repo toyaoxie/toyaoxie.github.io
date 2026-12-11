@@ -554,3 +554,4 @@ main { display: block; }
   .lab-output-item .output-type { white-space: normal; text-align: left; }
 }
 @media (max-width: 1100px) { .nav-links .nav-cta { padding: 14px 2rem; } }
+.lede + .signals-grid, .lede + .offer-grid { margin-top: 1.5rem; } #roles .evidence-list { margin-bottom: 2rem; }

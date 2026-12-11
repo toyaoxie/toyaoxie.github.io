@@ -95,11 +95,11 @@ function navHTML(rel) {
 }
 const ext = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 const FOOTER = `<footer class="site-footer"><div class="footer-grid">
-<div class="footer-brand"><a href="/" class="nav-logo">Yao Xie</a><p>Research, AI products and creative work: turning evidence into products, strategy and stories that create real-world value.</p></div>
-<div><p class="footer-h">Explore</p>${NAV.slice(1).map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}<a href="/work-with-me.html">Work With Me / Ventures</a></div>
+<div class="footer-brand"><a href="/" class="nav-logo">Yao Xie</a><p>Researcher and builder working across AI, digital health, well-being and creative work.</p></div>
+<div><p class="footer-h">Explore</p>${NAV.slice(1).map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}<a href="/work-with-me.html">Work With Me</a></div>
 <div><p class="footer-h">Elsewhere</p>${ext(site.links.scholar, 'Google Scholar')}${ext(site.links.linkedin, 'LinkedIn')}${ext(site.links.youtube, 'YouTube')}${ext(site.links.substack, 'Substack')}</div>
 <div><p class="footer-h">Newsletter</p><p>Essays and updates on AI, health, well-being and creative work.</p><a class="btn btn-primary btn-sm" href="${esc(site.links.subscribe)}" target="_blank" rel="noopener noreferrer">Subscribe free →</a></div>
-</div><div class="footer-base"><span>© ${new Date().getFullYear()} Yao Xie</span><a href="/work-with-me.html#enquire">Start a project →</a></div></footer>`;
+</div><div class="footer-base"><span>© ${new Date().getFullYear()} Yao Xie</span><a href="/work-with-me.html#enquire">Get in touch →</a></div></footer>`;
 
 // ---------- Helpers ----------
 function walk(dir) {
