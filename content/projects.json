@@ -1,16 +1,62 @@
 [
   {
     "slug": "contextcomm",
-    "title": "ContextComm — AI communication simulation",
-    "summary": "An AI-powered simulation platform for healthcare education and life-sciences communication, designed around contextual dialogue, realistic role-play and evidence-linked formative feedback.",
+    "title": "ContextComm — evidence-informed communication simulation",
+    "summary": "An evidence-informed AI communication simulation platform derived from the Wellbeing Builder research and product-development line. It translates contextual well-being and capability insights into structured practice for healthcare education and life-sciences communication.",
     "status": "Prototype · Active development",
-    "problem": "Healthcare and life-sciences professionals need to practise complex conversations — with patients, families, interpreters and clinical colleagues — in settings where communication quality has real consequences. Generic chatbots rarely reproduce these contextual demands or provide structured, actionable feedback.",
-    "idea": "Build a simulation platform with two connected product lines: Clinical Education and Pharma & Life Sciences. Scenarios adapt to communication context, participant roles and task requirements.",
+    "problem": "Communication is shaped by more than the words exchanged: roles, relationships, emotional state, institutional conditions and decision context influence what people can understand and do. Healthcare and life-sciences professionals need realistic opportunities to practise these complex conversations.",
+    "idea": "ContextComm is an applied product derivative of the Wellbeing Builder line. It draws on evidence and design work around contextual well-being and human capability, translating those insights into AI-supported role-play, scenario-based practice and structured formative feedback. The platform has two product lines: Clinical Education and Pharma & Life Sciences.",
     "building": "Product strategy and roadmap; scenario and rubric design; multi-party dialogue logic; curriculum integration; user-facing experience; implementation and automated testing. The Clinical Education prototype includes a discharge-education scenario with optional family participation and explicit clinical safety boundaries.",
-    "stage": "Active prototype development. Feature work and documentation are maintained in a dedicated GitHub branch and pull request; this is not represented as a production deployment or validated competency assessment.",
+    "stage": "Evidence-informed product derivation; active prototype development. The underlying well-being concepts and evidence base inform the product rationale, while ContextComm's own usability, learning effectiveness and clinical outcomes require product-specific evaluation. It is not presented as a clinically validated or production-deployed system.",
     "publishStatus": "published",
-    "related": {"initiative": "contextwell", "publication": null},
-    "outputType": "AI product · Healthcare communication"
+    "related": {
+      "initiative": "contextwell",
+      "publication": null
+    },
+    "outputType": "AI product · Healthcare communication",
+    "lineage": "Wellbeing Builder → Contextual well-being / capability evidence → ContextComm"
+  },
+  {
+    "slug": "pure-light-dharma-sanctuary",
+    "title": "Pure Light Dharma Sanctuary — digital Dharma platform",
+    "summary": "A multilingual online Dharma sanctuary combining scripture access, virtual offerings, reflection practices, community features and lightweight digital infrastructure.",
+    "status": "Independent digital product · Active development",
+    "problem": "People who cannot readily access a physical temple may still seek a welcoming, accessible place for scripture reading, devotional practice, reflection and connection.",
+    "idea": "Create an online sanctuary with Simplified Chinese, Traditional Chinese and English experiences, bringing together digital devotional interactions, a free scripture library, personal practice records and community-oriented features.",
+    "building": "Static web architecture using HTML, Tailwind CDN and native JavaScript, with Three.js-based procedural 3D devotional imagery, PWA support, multilingual content handling, scripture access, configurable payment flows and privacy-conscious community mechanisms.",
+    "stage": "Working digital platform under active development. Payment, community and external service integrations depend on configuration; the platform's documentation identifies operational, regulatory and data limitations.",
+    "publishStatus": "published",
+    "outputType": "Digital platform · Multilingual experience",
+    "url": "https://github.com/toyaoxie/pure-light-temple"
+  },
+  {
+    "slug": "unstuck-communication-coach",
+    "title": "Unstuck — AI communication coach",
+    "summary": "A multilingual AI-assisted communication product that helps people navigate difficult conversations across relationships, work, family and everyday life.",
+    "status": "Interactive product · Active development",
+    "problem": "People often know what they want to communicate but struggle to find words that fit the relationship, emotional stakes and cultural context.",
+    "idea": "Build a practical communication companion that helps users identify the sticking point, explore alternative responses, practise conversations and reflect on outcomes.",
+    "building": "Multilingual interface in English, Simplified Chinese and Traditional Chinese; contextual scenario library; chat-style AI coach; adjustable tone; role-based life contexts; practice mode; reflection and debriefs; scam and manipulation warning content; optional community features.",
+    "stage": "Interactive product under active development. AI features can connect to user-selected providers; community functions require separate Supabase configuration. Product impact and safety performance require evaluation.",
+    "publishStatus": "published",
+    "outputType": "AI product · Communication & well-being",
+    "url": "https://github.com/toyaoxie/Unstuck-"
+  },
+  {
+    "slug": "wellbeing-builder",
+    "title": "Wellbeing Builder — evidence-informed well-being framework and product seed",
+    "summary": "A research-to-product foundation that connects contextual well-being and human capability evidence with actionable design and digital applications.",
+    "status": "Evidence base · Framework and product seed",
+    "problem": "Many well-being tools focus on isolated behaviours or outcomes without accounting for the contextual conditions that shape people's capabilities, choices and lived experience.",
+    "idea": "Develop an evidence-informed builder approach that translates contextual well-being and capability insights into design requirements, reflection and practical interventions.",
+    "building": "Conceptual development, evidence synthesis, well-being efficacy capability work, design principles and an AI-enhanced well-being intervention line. The work provides the research and design foundation from which applied products, including ContextComm, can be derived.",
+    "stage": "Research and design foundation developed; further validation and real-world evaluation are separate steps. ContextComm should be understood as an application derived from this evidence-informed product seed, not as proof that every product outcome has already been validated.",
+    "publishStatus": "published",
+    "related": {
+      "initiative": "contextwell",
+      "publication": null
+    },
+    "outputType": "Evidence-informed product foundation"
   },
   {
     "slug": "gates-governance",
@@ -22,7 +68,10 @@
     "building": "Research activities include evidence mapping, stakeholder analysis, expert consultation and the development of an AI Governance Simulator, with Ireland and Malawi as focal contexts.",
     "stage": "Research programme supported by Research Ireland COALESCE/2025/4644. Project participation and outputs should be described according to the user's formal role and verified project record.",
     "publishStatus": "published",
-    "related": {"initiative": "contextwell", "publication": null},
+    "related": {
+      "initiative": "contextwell",
+      "publication": null
+    },
     "outputType": "AI governance · Global health"
   },
   {
@@ -35,7 +84,10 @@
     "building": "Conceptual framework development, well-being efficacy capability work, AI-enhanced intervention design and prototyping.",
     "stage": "White paper and MVP completed; further validation and real-world evaluation remain distinct next steps.",
     "publishStatus": "published",
-    "related": {"initiative": "contextwell", "publication": null},
+    "related": {
+      "initiative": "contextwell",
+      "publication": null
+    },
     "outputType": "Research-to-product system"
   },
   {
@@ -48,7 +100,10 @@
     "building": "Conceptual framework development and academic dissemination at the AAAI/ACM Conference on AI, Ethics, and Society.",
     "stage": "Published and presented; being extended into applied design guidance.",
     "publishStatus": "published",
-    "related": {"initiative": null, "publication": "aies-2025"},
+    "related": {
+      "initiative": null,
+      "publication": "aies-2025"
+    },
     "outputType": "AI governance framework"
   }
 ]
