@@ -4,6 +4,11 @@
     "title": "ContextWell Lab",
     "summary": "An independent research and innovation initiative exploring human-centred AI, contextual well-being and human capability — translating original research into frameworks, systems and real-world applications.",
     "status": "Founder · Ongoing",
+    "affiliation": {
+      "label": "IASEAI Affiliate",
+      "name": "International Association for Safe and Ethical AI",
+      "url": "https://www.iaseai.org/"
+    },
     "overview": "ContextWell Lab is an independent research-and-build initiative focused on human-centred AI, contextual well-being and human capability. It connects original conceptual work with applied tools, prototypes and decision-support systems.",
     "what": "Research direction, framework development, product strategy, system design and prototyping across health, education and other high-stakes environments.",
     "role": "Founder — originating the research agenda, defining product direction and leading end-to-end development.",

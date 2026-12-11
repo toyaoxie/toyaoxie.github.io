@@ -639,7 +639,8 @@ async function renderForm(kind, slug) {
     try {
       const { items: freshItems, sha: freshSha } = await getJSON(meta.path);
       const idx = freshItems.findIndex(i => i.slug === newItem.slug);
-      if (idx >= 0) freshItems[idx] = newItem; else freshItems.unshift(newItem);
+      // Keep fields the form doesn't edit (e.g. affiliation, engage, impactMetric).
+      if (idx >= 0) freshItems[idx] = { ...freshItems[idx], ...newItem }; else freshItems.unshift(newItem);
       await saveJSON(meta.path, freshItems, `${isEdit ? 'Update' : 'Add'} ${kind}: ${newItem.title}`, freshSha);
 
       if (status === 'published' && meta.hasPage) {
