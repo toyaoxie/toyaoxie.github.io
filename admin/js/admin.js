@@ -439,7 +439,7 @@ async function renderList(kind) {
       const color = NEWS_CATEGORY_COLORS[item.category] || '#8a8a82';
       return `<div style="width:44px;height:44px;border-radius:4px;background:${color};flex-shrink:0;"></div>`;
     }
-    return `<img src="${item.image || '/yao-xie.png'}" alt="">`;
+    return item.image ? `<img src="${escAttr(item.image)}" alt="">` : '';
   }
 
   function rowHTML(item) {
@@ -602,7 +602,7 @@ async function renderForm(kind, slug) {
     if (kind === 'projects') {
       return {
         slug: existingSlug, title: raw.title, summary: raw.summary, status: raw.projectStatus,
-        image: document.getElementById('imagePath').value || '/yao-xie.png',
+        image: document.getElementById('imagePath').value || '',
         problem: raw.problem, idea: raw.idea, building: raw.building, stage: raw.stage,
         publishStatus: status,
         related: { initiative: raw.relatedInitiative || null, publication: raw.relatedPublication || null },
@@ -611,7 +611,7 @@ async function renderForm(kind, slug) {
     if (kind === 'initiatives') {
       return {
         slug: existingSlug, title: raw.title, summary: raw.summary, status: raw.initiativeStatus,
-        image: document.getElementById('imagePath').value || '/yao-xie.png',
+        image: document.getElementById('imagePath').value || '',
         overview: raw.overview || raw.summary, what: raw.what, role: raw.role, website: raw.website || null,
         featured: !!raw.featured, publishStatus: status,
       };
@@ -711,7 +711,7 @@ function imageFieldHTML(currentImage) {
       <label>Image</label>
       <div class="admin-image-field" style="align-items:flex-start; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem;">
-          <img id="imagePreview" class="admin-image-preview" src="${currentImage || '/yao-xie.png'}" alt="">
+          <img id="imagePreview" class="admin-image-preview" src="${escAttr(currentImage || '')}"${currentImage ? '' : ' hidden'} alt="">
           <span id="imagePathLabel" style="font-size:12px; color:var(--ink-soft);">${currentImage || 'No image selected'}</span>
         </div>
         <input type="text" id="mediaSearch" placeholder="Search media…" style="width:100%; padding:8px 12px; border:1px solid var(--rule); border-radius:4px; font-size:13px; margin-bottom:0.75rem;">

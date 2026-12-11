@@ -35,6 +35,13 @@ for (const [kind, statusKey] of Object.entries(kinds)) {
 }
 try { JSON.parse(readFileSync(join(root, 'content/homepage.json'), 'utf8')); } catch (e) { err(`content/homepage.json: ${e.message}`); }
 
+// 2b. Substack cache: links must point at Substack over https.
+try {
+  const sub = JSON.parse(readFileSync(join(root, 'content/substack.json'), 'utf8'));
+  if (!Array.isArray(sub)) err('content/substack.json must be an array');
+  else for (const p of sub) if (!/^https:\/\/[a-z0-9-]+\.substack\.com\//.test(p.url || '')) err(`content/substack.json: unexpected url ${p.url}`);
+} catch (e) { if (e.code !== 'ENOENT') err(`content/substack.json: ${e.message}`); }
+
 // 3. HTML pages: CSP present, no inline scripts, no third-party scripts/styles, safe new-tab links.
 function walk(dir) {
   return readdirSync(dir).flatMap(n => {

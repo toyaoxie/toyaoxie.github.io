@@ -43,8 +43,6 @@ const content = {
 const ORIGIN = site.origin;
 const VERSION = createHash('sha256').update(siteJs).update(read('assets/style.css')).digest('hex').slice(0, 10);
 const esc = R.esc;
-const X_URL = site.links.x || (site.xHandle ? `https://x.com/${site.xHandle}` : '');
-const PERSON_SAME_AS_EXTRA = X_URL ? [X_URL] : [];
 
 // ---------- Security headers (as meta; Pages cannot send headers) ----------
 const CSP_SITE = [
@@ -99,7 +97,7 @@ const ext = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopen
 const FOOTER = `<footer class="site-footer"><div class="footer-grid">
 <div class="footer-brand"><a href="/" class="nav-logo">Yao Xie</a><p>Researcher and builder working across AI, digital health, well-being and creative work.</p></div>
 <div><p class="footer-h">Explore</p>${NAV.slice(1).map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}<a href="/work-with-me.html">Work With Me</a></div>
-<div><p class="footer-h">Elsewhere</p>${ext(site.links.scholar, 'Google Scholar')}${ext(site.links.linkedin, 'LinkedIn')}${ext(site.links.youtube, 'YouTube')}${ext(site.links.substack, 'Substack')}${X_URL ? ext(X_URL, 'X') : ''}</div>
+<div><p class="footer-h">Elsewhere</p>${ext(site.links.scholar, 'Google Scholar')}${ext(site.links.linkedin, 'LinkedIn')}${ext(site.links.youtube, 'YouTube')}${ext(site.links.substack, 'Substack')}</div>
 <div><p class="footer-h">Newsletter</p><p>Essays and updates on AI, health, well-being and creative work.</p><a class="btn btn-primary btn-sm" href="${esc(site.links.subscribe)}" target="_blank" rel="noopener noreferrer">Subscribe free →</a></div>
 </div><div class="footer-base"><span>© ${new Date().getFullYear()} Yao Xie</span><a href="/work-with-me.html#enquire">Get in touch →</a></div></footer>`;
 
@@ -142,7 +140,6 @@ function setMeta(html, { title, description, url, type, image }) {
     ['property', 'og:url', url], ['property', 'og:image', img], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
     ['property', 'og:image:alt', 'Yao Xie — research, AI and digital health, creative work'], ['property', 'og:site_name', 'Yao Xie'], ['property', 'og:locale', 'en_IE'],
     ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:title', t], ['name', 'twitter:description', d], ['name', 'twitter:image', img],
-    ['name', 'twitter:site', site.xHandle ? '@' + site.xHandle : ''], ['name', 'twitter:creator', site.xHandle ? '@' + site.xHandle : ''],
   ];
   for (const [attr, key, value] of tags) {
     const re = new RegExp(`<meta ${attr}="${key.replace(/[:.]/g, '\\$&')}"[^>]*>\\s*`, 'gi');
@@ -200,23 +197,24 @@ const PERSON = {
   '@type': 'Person',
   name: 'Yao Xie',
   url: ORIGIN + '/',
-  image: ORIGIN + '/yao-xie.png',
   jobTitle: 'Researcher, AI product builder and founder',
   description: 'Interdisciplinary researcher and founder working across AI, digital health, well-being, responsible AI governance and creative publishing.',
   affiliation: { '@type': 'CollegeOrUniversity', name: 'University College Dublin' },
   knowsLanguage: ['zh', 'en', 'th'],
   knowsAbout: ['Digital health', 'Artificial intelligence', 'Responsible AI governance', 'Well-being science', 'Public health', 'Healthcare communication', 'Poetry'],
-  sameAs: [site.links.scholar, site.links.linkedin, site.links.youtube, site.links.substack, ...PERSON_SAME_AS_EXTRA],
+  sameAs: [site.links.scholar, site.links.linkedin, site.links.youtube, site.links.substack],
 };
 
-// ---------- Selected X posts, republished natively (no X script) ----------
-const posts = json('content/posts.json');
-function xPostsHTML() {
-  const list = R.sortByDateDesc(posts.filter(p => p.text && /^https:\/\/(x|twitter)\.com\//.test(p.url || '')));
-  if (!list.length) return '';
-  const cards = list.map(p => `<article class="x-post"><div>${R.paragraphs(p.text)}</div><div class="x-post-meta"><span>${esc(R.formatDate(p.date))}</span><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>`).join('');
-  const follow = X_URL ? `<a href="${esc(X_URL)}" target="_blank" rel="noopener noreferrer" class="explore-link">Follow on X →</a>` : '';
-  return `<section class="alt" id="from-x"><p class="section-label">From X</p><h2>Short notes <em>& threads.</em></h2><div class="x-grid">${cards}</div><div class="block-links">${follow}</div></section>`;
+// ---------- Latest Substack essays (from scripts/fetch_substack.mjs) ----------
+let substack = [];
+try { substack = json('content/substack.json'); } catch { substack = []; }
+const SUBSTACK_HOST = new URL(site.links.substack).host;
+function essaysHTML(limit) {
+  const list = substack.filter(p => { try { return new URL(p.url).host === SUBSTACK_HOST && p.url.startsWith('https://'); } catch { return false; } }).slice(0, limit || 6);
+  if (!list.length) {
+    return `<a class="essay-card" href="${esc(site.links.substack)}" target="_blank" rel="noopener noreferrer"><span class="essay-meta">Substack</span><h3>Read my essays on Substack</h3><p>Longer pieces on AI, health, well-being and the research-to-practice journey.</p><span class="essay-link">Open Substack ↗</span></a>`;
+  }
+  return list.map(p => `<a class="essay-card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><span class="essay-meta">${esc(R.formatDate(p.date))} · Substack</span><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}<span class="essay-link">Read on Substack ↗</span></a>`).join('');
 }
 
 // ---------- Render every page ----------
@@ -239,7 +237,8 @@ for (const file of walk(ROOT)) {
   html = setRegion(html, 'buildInitiatives', R.initiativesHTML(content.initiatives));
   html = setRegion(html, 'pubList', R.publicationsHTML(content.publications));
   html = setRegion(html, 'homeFeaturedPublications', R.publicationsHTML(content.publications, content.homepage.featuredPublications));
-  html = setRegion(html, 'xPosts', xPostsHTML());
+  html = setRegion(html, 'essays', essaysHTML(6));
+  html = setRegion(html, 'homeEssays', essaysHTML(3));
   html = setRegion(html, 'heroHeadline', R.inlineRich(content.homepage.heroHeadline));
   html = setRegion(html, 'heroDescription', esc(content.homepage.heroDescription));
   html = setRegion(html, 'homeLabOutputs', R.labOutputsHTML(content.projects, content.homepage.featuredProjects));
