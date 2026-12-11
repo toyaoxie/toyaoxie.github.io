@@ -14,7 +14,8 @@
       "publication": null
     },
     "outputType": "AI product · Healthcare communication",
-    "lineage": "Wellbeing Builder → Contextual well-being / capability evidence → ContextComm"
+    "lineage": "Wellbeing Builder → Contextual well-being / capability evidence → ContextComm",
+    "engage": "Pilot partners · Licensing"
   },
   {
     "slug": "pure-light-dharma-sanctuary",
@@ -27,7 +28,8 @@
     "stage": "Working digital platform under active development. Payment, community and external service integrations depend on configuration; the platform's documentation identifies operational, regulatory and data limitations.",
     "publishStatus": "published",
     "outputType": "Digital platform · Multilingual experience",
-    "url": "https://github.com/toyaoxie/pure-light-temple"
+    "url": "https://github.com/toyaoxie/pure-light-temple",
+    "engage": "Community partners"
   },
   {
     "slug": "unstuck-communication-coach",
@@ -40,7 +42,8 @@
     "stage": "Interactive product under active development. AI features can connect to user-selected providers; community functions require separate Supabase configuration. Product impact and safety performance require evaluation.",
     "publishStatus": "published",
     "outputType": "AI product · Communication & well-being",
-    "url": "https://github.com/toyaoxie/Unstuck-"
+    "url": "https://github.com/toyaoxie/Unstuck-",
+    "engage": "Early access · Partnerships"
   },
   {
     "slug": "wellbeing-builder",
@@ -56,7 +59,8 @@
       "initiative": "contextwell",
       "publication": null
     },
-    "outputType": "Evidence-informed product foundation"
+    "outputType": "Evidence-informed product foundation",
+    "engage": "Research & product partnerships"
   },
   {
     "slug": "gates-governance",
@@ -72,7 +76,8 @@
       "initiative": "contextwell",
       "publication": null
     },
-    "outputType": "AI governance · Global health"
+    "outputType": "AI governance · Global health",
+    "engage": "Advisory · Research collaboration"
   },
   {
     "slug": "contextwell-system",
@@ -88,7 +93,8 @@
       "initiative": "contextwell",
       "publication": null
     },
-    "outputType": "Research-to-product system"
+    "outputType": "Research-to-product system",
+    "engage": "Pilot partners · Co-development"
   },
   {
     "slug": "ai-contextual-framework",
@@ -104,7 +110,8 @@
       "initiative": null,
       "publication": "aies-2025"
     },
-    "outputType": "AI governance framework"
+    "outputType": "AI governance framework",
+    "engage": "Governance advisory · Training"
   },
   {
     "slug": "international-healthcare-students-wellbeing",
@@ -116,7 +123,8 @@
     "building": "Research design and protocol development; evidence synthesis; mixed-methods inquiry; development of an institutionally relevant account of barriers, facilitators and support mechanisms.",
     "stage": "Protocol published in JMIR Research Protocols (2024; 13:e59927). The publication is a research protocol and should not be represented as a report of completed study findings.",
     "publishStatus": "published",
-    "outputType": "Empirical research · Higher education · Well-being"
+    "outputType": "Empirical research · Higher education · Well-being",
+    "engage": "Institutional research contracts"
   },
   {
     "slug": "contextual-wellbeing-mixed-methods",
@@ -128,7 +136,8 @@
     "building": "Protocol development and research framing connecting contextual well-being, AI-enabled support and mixed-methods investigation.",
     "stage": "Protocol published in PLoS ONE (2025; 20(5):e0321426). This is a protocol publication, not evidence of completed intervention effectiveness.",
     "publishStatus": "published",
-    "outputType": "Empirical research · AI · Contextual well-being"
+    "outputType": "Empirical research · AI · Contextual well-being",
+    "engage": "Research collaboration"
   },
   {
     "slug": "ai-governance-scoping-review",
@@ -140,7 +149,8 @@
     "building": "Academic search and screening; grey-literature mapping; framework and instrument extraction; taxonomy development across governance constructs and thematic domains.",
     "stage": "Current review dataset: 1,915 academic records identified; 411 full texts assessed as eligible for full-text review; 61 governance frameworks mapped. Grey-literature search identified 104 records and 75 unique instruments. A taxonomy of 26 governance constructs across 8 thematic domains has been developed. These are review-process and mapping outputs, not estimates of intervention effect.",
     "publishStatus": "published",
-    "outputType": "Scoping review · AI governance · Healthcare"
+    "outputType": "Scoping review · AI governance · Healthcare",
+    "engage": "Evidence synthesis contracts"
   },
   {
     "slug": "contextwell-clinical-trial-nct07009964",
@@ -158,7 +168,8 @@
       "publication": null
     },
     "registryUrl": "https://clinicaltrials.gov/study/NCT07009964",
-    "registryId": "NCT07009964"
+    "registryId": "NCT07009964",
+    "engage": "Trial design & evaluation advisory"
   },
   {
     "slug": "independent-publishing-amazon-kdp",
@@ -170,6 +181,7 @@
     "building": "Product ideation and development; content creation and editing; product preparation and publishing through Amazon KDP; listing setup, positioning and discoverability; independent launch and ongoing product management.",
     "stage": "Nine products independently developed and published through Amazon KDP. The portfolio has generated customer orders, providing initial evidence of market demand. Sales volume and revenue are not stated.",
     "publishStatus": "published",
-    "outputType": "Independent publishing · Digital products"
+    "outputType": "Independent publishing · Digital products",
+    "engage": "Publishing collaborations"
   }
 ]

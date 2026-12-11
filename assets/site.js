@@ -1,19 +1,21 @@
 // ============================================================
-// site.js — shared front-end logic. All content is fetched from
-// /content/*.json at runtime; this file only knows how to render it.
-// The admin panel (/admin/) writes those JSON files via the GitHub API —
-// this file has no knowledge of the admin and never writes anything.
+// site.js — shared front-end logic.
+//
+// Content lives in /content/*.json. The same HTML builders in this file are
+// used twice:
+//   1. at build time, by scripts/build.mjs (Node), to pre-render content into
+//      the HTML so search engines, AI search and no-JS visitors see it;
+//   2. in the browser, to refresh those regions from the live JSON (so an
+//      edit made in /admin/ shows up immediately, before the next build).
+// Keep the *HTML builders* pure (string in, string out, no DOM access).
 //
 // Security notes
-// - Every value that comes from JSON is HTML-escaped before it is placed in
-//   the page (esc / attr / safeUrl). Only homepage.heroHeadline may carry
-//   a tiny allow-list of inline tags (<em>, <strong>, <br>).
-// - Pages contain no inline <script>: this file boots itself by looking
-//   for known container ids, so the Content-Security-Policy can be
-//   script-src 'self'.
-// - CI (.github/workflows/site-checks.yml) runs `node --check` on this
-//   file. A single syntax error here blanks News, Build and every detail
-//   page at once — that is what broke News in December 2026.
+// - Every value from JSON is HTML-escaped (esc / safeUrl / safeSlug). Only
+//   homepage.heroHeadline may carry <em>, <strong>, <br>.
+// - Pages contain no inline <script>; this file boots itself from the DOM,
+//   so the Content-Security-Policy can be script-src 'self'.
+// - CI runs `node --check` on this file. One syntax error here blanks every
+//   JSON-driven region at once (that is what broke News in December 2026).
 // ============================================================
 
 const SITE_ORIGIN = 'https://toyaoxie.github.io';
@@ -50,7 +52,6 @@ function safeUrl(url) {
   return '';
 }
 
-// Slugs become path segments; keep them to a safe character set.
 function safeSlug(slug) {
   return /^[a-z0-9][a-z0-9-]*$/i.test(String(slug || '')) ? String(slug) : '';
 }
@@ -62,35 +63,12 @@ function extLink(url, label, cls) {
   return `<a href="${href}"${cls ? ` class="${cls}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
 }
 
-function showLoadError(container, what) {
-  if (!container) return;
-  container.innerHTML = `<p class="load-error" role="status">Sorry — ${esc(what)} could not be loaded right now. Please refresh the page, or try again in a minute.</p>`;
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-  }
-});
-
-async function fetchJSON(path) {
-  const res = await fetch(path, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
-  return res.json();
-}
-
-function publishedOnly(items) {
-  return items.filter(i => (i.status || i.publishStatus) === 'published');
+function isPublished(i) {
+  return (i.status === 'published' || i.publishStatus === 'published') && !!safeSlug(i.slug);
 }
 
 function sortByDateDesc(items) {
-  return [...items].sort((a, b) => (b.date || `${b.year}-01-01`).localeCompare(a.date || `${a.year}-01-01`));
+  return [...items].sort((a, b) => String(b.date || `${b.year}-01-01`).localeCompare(String(a.date || `${a.year}-01-01`)));
 }
 
 function formatDate(dateStr) {
@@ -100,91 +78,12 @@ function formatDate(dateStr) {
   return m ? `${months[parseInt(m,10)] || ''} ${y}` : y;
 }
 
-// ---------- Homepage ----------
-async function renderHomepage() {
-  try {
-    const [homepage, news, projects, publications] = await Promise.all([
-      fetchJSON('/content/homepage.json'),
-      fetchJSON('/content/news.json'),
-      fetchJSON('/content/projects.json').catch(() => []),
-      fetchJSON('/content/publications.json').catch(() => [])
-    ]);
-
-    const headlineEl = document.getElementById('heroHeadline');
-    if (headlineEl && homepage.heroHeadline && headlineEl.dataset.static !== 'true') headlineEl.innerHTML = inlineRich(homepage.heroHeadline);
-    const descEl = document.getElementById('heroDescription');
-    if (descEl && homepage.heroDescription && descEl.dataset.static !== 'true') descEl.textContent = homepage.heroDescription;
-    const btnEl = document.getElementById('heroButton');
-    if (btnEl && homepage.heroButtonLabel && btnEl.dataset.static !== 'true') {
-      btnEl.textContent = homepage.heroButtonLabel + ' →';
-      const href = safeUrl(homepage.heroButtonLink);
-      if (href) btnEl.setAttribute('href', homepage.heroButtonLink);
-    }
-    const territoryEl = document.getElementById('territoryLine');
-    if (territoryEl) territoryEl.textContent = homepage.territoryLine || '';
-
-    const currentlyEl = document.getElementById('currentlyList');
-    if (currentlyEl && homepage.currently) {
-      homepage.currently.forEach(item => {
-        const li = document.createElement('li');
-        li.innerHTML = `${esc(item.title)} <span>— ${esc(item.meta)}</span>`;
-        currentlyEl.appendChild(li);
-      });
-    }
-
-    const labIntroEl = document.getElementById('homeLabIntro');
-    const labOutputsEl = document.getElementById('homeLabOutputs');
-    const labCTAEl = document.getElementById('homeLabCTA');
-
-    if (labIntroEl && homepage.buildIntro) labIntroEl.textContent = homepage.buildIntro;
-
-    if (homepage.featuredInitiative && labCTAEl) {
-      const initiatives = await fetchJSON('/content/initiatives.json').catch(() => []);
-      const flagship = initiatives.find(i => i.slug === homepage.featuredInitiative);
-      if (flagship && safeSlug(flagship.slug)) labCTAEl.href = `/initiatives/${flagship.slug}/`;
-    }
-
-    if (labOutputsEl && homepage.featuredProjects) {
-      homepage.featuredProjects.forEach(slug => {
-        const p = projects.find(x => x.slug === slug);
-        if (!p || !safeSlug(p.slug)) return;
-        const a = document.createElement('a');
-        a.href = `/projects/${p.slug}/`;
-        a.className = 'lab-output-item';
-        a.innerHTML = `<h4>${esc(p.title)}</h4><span class="output-type">${esc(p.outputType || p.status)}</span>`;
-        labOutputsEl.appendChild(a);
-      });
-    }
-
-    const featPubEl = document.getElementById('homeFeaturedPublications');
-    if (featPubEl && homepage.featuredPublications) {
-      homepage.featuredPublications.forEach(slug => {
-        const p = publications.find(x => x.slug === slug);
-        if (!p) return;
-        const li = document.createElement('li');
-        li.innerHTML = `<div><strong>${esc(p.title)}</strong><span class="meta"><em>${esc(p.venue)}</em></span></div><span class="year">${esc(p.year)}</span>`;
-        featPubEl.appendChild(li);
-      });
-    }
-
-    const newsTeaser = document.getElementById('homeNewsList');
-    if (newsTeaser) {
-      const published = sortByDateDesc(publishedOnly(news)).filter(i => safeSlug(i.slug));
-      published.slice(0, 3).forEach(item => {
-        const a = document.createElement('a');
-        a.className = 'mini-news-item';
-        a.href = `/news/${item.slug}/`;
-        a.innerHTML = `<div class="news-meta">${esc(formatDate(item.date))}</div><h4>${esc(item.title)}</h4>`;
-        newsTeaser.appendChild(a);
-      });
-    }
-  } catch (e) {
-    console.error('Homepage render failed:', e);
-    showLoadError(document.getElementById('homeNewsList'), 'the latest updates');
-  }
+function engageHref(type, slug) {
+  const q = [type ? `type=${encodeURIComponent(type)}` : '', slug ? `project=${encodeURIComponent(slug)}` : ''].filter(Boolean).join('&');
+  return `/work-with-me.html${q ? '?' + q : ''}#enquire`;
 }
 
-// ---------- Archive grids (News / Projects / Initiatives) ----------
+// ---------- Visual cards ----------
 const NEWS_CATEGORY_STYLE = {
   'Speaking':               { cls: 'cat-speaking',     icon: 'fa-microphone-lines' },
   'Publication':            { cls: 'cat-publication',  icon: 'fa-book-open' },
@@ -206,213 +105,74 @@ function newsVisualHTML(category, extraClass) {
   return `<div class="news-visual ${style.cls}${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><i class="fa-solid ${style.icon}"></i><span>${esc(category || 'News')}</span></div>`;
 }
 
-function tileFor(item, basePath) {
-  const a = document.createElement('a');
-  a.className = 'content-tile';
-  a.href = `${basePath}${safeSlug(item.slug)}/`;
-  const isNews = basePath === '/news/';
-  const metaLine = item.status && !isNews
-    ? `<span class="status">${esc(item.status)}</span>`
-    : `<div class="news-meta">${esc(formatDate(item.date))}${item.category ? ` <span class="cat"> · ${esc(item.category)}</span>` : ''}</div>`;
-  const visual = isNews ? newsVisualHTML(item.category) : newsVisualHTML(item.outputType || item.status);
-  a.innerHTML = `
-    ${visual}
-    ${metaLine}
-    <h3>${esc(item.title)}</h3>
-    <p>${esc(item.summary)}</p>`;
-  return a;
+// ---------- Pure HTML builders (shared with scripts/build.mjs) ----------
+function newsTileHTML(item) {
+  return `<a class="content-tile" href="/news/${safeSlug(item.slug)}/">${newsVisualHTML(item.category)}<div class="news-meta">${esc(formatDate(item.date))}${item.category ? ` <span class="cat"> · ${esc(item.category)}</span>` : ''}</div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p></a>`;
 }
 
-async function renderNewsArchive() {
-  const container = document.getElementById('newsGrid');
-  if (!container) return;
-  try {
-    const news = sortByDateDesc(publishedOnly(await fetchJSON('/content/news.json'))).filter(i => safeSlug(i.slug));
-    container.textContent = '';
-    news.forEach(item => container.appendChild(tileFor(item, '/news/')));
-  } catch (e) {
-    console.error(e);
-    showLoadError(container, 'news');
-  }
+function newsGridHTML(news, limit) {
+  const items = sortByDateDesc(news.filter(isPublished));
+  return (limit ? items.slice(0, limit) : items).map(newsTileHTML).join('');
 }
 
-async function renderProjectArchive() {
-  const container = document.getElementById('projectsGrid');
-  if (!container) return;
-  try {
-    const items = (await fetchJSON('/content/projects.json')).filter(i => i.publishStatus === 'published' && safeSlug(i.slug));
-    items.forEach(item => container.appendChild(tileFor(item, '/projects/')));
-  } catch (e) { console.error(e); showLoadError(container, 'projects'); }
+function miniNewsHTML(news, limit) {
+  return sortByDateDesc(news.filter(isPublished)).slice(0, limit || 3)
+    .map(i => `<a class="mini-news-item" href="/news/${i.slug}/"><div class="news-meta">${esc(formatDate(i.date))}</div><h4>${esc(i.title)}</h4></a>`).join('');
 }
 
-async function renderInitiativeArchive() {
-  const featuredContainer = document.getElementById('initiativesFeatured');
-  const gridContainer = document.getElementById('initiativesGrid');
-  if (!featuredContainer && !gridContainer) return;
-  try {
-    const items = (await fetchJSON('/content/initiatives.json')).filter(i => i.publishStatus === 'published' && safeSlug(i.slug));
-    const featured = items.filter(i => i.featured);
-    const rest = items.filter(i => !i.featured);
-
-    if (featuredContainer) {
-      featured.forEach(item => {
-        const a = document.createElement('a');
-        a.href = `/initiatives/${item.slug}/`;
-        a.className = 'project-card flagship';
-        a.innerHTML = `<span class="status">${esc(item.status)}</span><h4>${esc(item.title)}</h4><p>${esc(item.summary)}</p>`;
-        featuredContainer.appendChild(a);
-      });
-    }
-    if (gridContainer) rest.forEach(item => gridContainer.appendChild(tileFor(item, '/initiatives/')));
-  } catch (e) { console.error(e); }
+function portfolioCardHTML(item) {
+  return `<article class="portfolio-card"><a class="portfolio-card-main" href="/projects/${safeSlug(item.slug)}/"><div class="portfolio-card-top"><span class="portfolio-card-type">${esc(item.outputType || 'Project')}</span><span class="portfolio-card-status">${esc(item.status || '')}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary || '')}</p><span class="portfolio-card-link">Explore case study →</span></a>${item.engage ? `<a class="portfolio-engage" href="${engageHref('', item.slug)}"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Open to: ${esc(item.engage)}</a>` : ''}</article>`;
 }
 
-// ---------- Build page ----------
-async function renderBuildPage() {
-  const empiricalEl = document.getElementById('buildEmpirical');
-  const foundationsEl = document.getElementById('buildFoundations');
-  const productsEl = document.getElementById('buildProducts');
-  const initiativesEl = document.getElementById('buildInitiatives');
-  if (!empiricalEl && !foundationsEl && !productsEl && !initiativesEl) return;
-
-  function portfolioCard(item) {
-    const a = document.createElement('a');
-    a.className = 'portfolio-card';
-    a.href = `/projects/${safeSlug(item.slug)}/`;
-    a.innerHTML = `
-      <div class="portfolio-card-top">
-        <span class="portfolio-card-type">${esc(item.outputType || 'Project')}</span>
-        <span class="portfolio-card-status">${esc(item.status || '')}</span>
-      </div>
-      <h3>${esc(item.title)}</h3>
-      <p>${esc(item.summary || '')}</p>
-      <span class="portfolio-card-link">Explore case study →</span>`;
-    return a;
-  }
-
-  try {
-    const [projects, initiatives] = await Promise.all([
-      fetchJSON('/content/projects.json'),
-      fetchJSON('/content/initiatives.json')
-    ]);
-    const publishedProjects = projects.filter(p => p.publishStatus === 'published' && safeSlug(p.slug));
-    const pick = slugs => slugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
-    const empirical = pick(['contextwell-clinical-trial-nct07009964','international-healthcare-students-wellbeing','contextual-wellbeing-mixed-methods','ai-governance-scoping-review']);
-    const foundations = pick(['wellbeing-builder','contextwell-system','gates-governance','ai-contextual-framework']);
-    const products = pick(['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary','independent-publishing-amazon-kdp']);
-
-    if (empiricalEl) empirical.forEach(item => empiricalEl.appendChild(portfolioCard(item)));
-    if (foundationsEl) foundations.forEach(item => foundationsEl.appendChild(portfolioCard(item)));
-    if (productsEl) products.forEach(item => productsEl.appendChild(portfolioCard(item)));
-
-    if (initiativesEl) {
-      initiatives.filter(i => i.publishStatus === 'published' && safeSlug(i.slug)).forEach(item => {
-        const a = document.createElement('a');
-        a.className = 'portfolio-initiative';
-        a.href = `/initiatives/${item.slug}/`;
-        a.innerHTML = `
-          <div><span class="status">${esc(item.status || '')}</span><h3>${esc(item.title)}</h3></div>
-          <p>${esc(item.overview || item.summary || '')}</p>
-          ${item.what ? `<div class="initiative-detail"><span class="portfolio-card-type">What I built</span><p>${esc(item.what)}</p></div>` : ''}
-          ${item.role ? `<p class="initiative-role"><strong>My role:</strong> ${esc(item.role)}</p>` : ''}
-          ${item.impactMetric && item.impactMetric.value ? `<p class="initiative-role"><strong>${esc(item.impactMetric.value)}</strong> ${esc(item.impactMetric.label || '')}</p>` : ''}
-          <span class="portfolio-card-link">Read full introduction →</span>`;
-        initiativesEl.appendChild(a);
-      });
-    }
-  } catch (e) {
-    console.error('Build page render failed:', e);
-    showLoadError(empiricalEl || foundationsEl || productsEl, 'the portfolio');
-  }
+const BUILD_GROUPS = {
+  buildEmpirical: ['contextwell-clinical-trial-nct07009964','international-healthcare-students-wellbeing','contextual-wellbeing-mixed-methods','ai-governance-scoping-review'],
+  buildFoundations: ['wellbeing-builder','contextwell-system','gates-governance','ai-contextual-framework'],
+  buildProducts: ['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary','independent-publishing-amazon-kdp'],
+};
+function buildGroupHTML(projects, group) {
+  const pub = projects.filter(isPublished);
+  return (BUILD_GROUPS[group] || []).map(slug => pub.find(p => p.slug === slug)).filter(Boolean).map(portfolioCardHTML).join('');
 }
 
-// ---------- Publications (Write page) ----------
-async function renderPublications() {
-  const container = document.getElementById('pubList');
-  if (!container) return;
-  try {
-    const pubs = (await fetchJSON('/content/publications.json'))
-      .filter(p => p.status === 'published')
-      .sort((a, b) => b.year - a.year);
-    pubs.forEach(p => {
-      const li = document.createElement('li');
-      const title = p.url ? extLink(p.url, p.title) : esc(p.title);
-      li.innerHTML = `
-        <div><strong>${title}</strong><span class="meta"><em>${esc(p.venue)}</em></span></div>
-        <span class="year">${esc(p.year)}</span>`;
-      container.appendChild(li);
-    });
-  } catch (e) { console.error(e); showLoadError(container, 'publications'); }
+function initiativeHTML(item) {
+  return `<a class="portfolio-initiative" href="/initiatives/${safeSlug(item.slug)}/"><div><span class="status">${esc(item.status || '')}</span><h3>${esc(item.title)}</h3></div><p>${esc(item.overview || item.summary || '')}</p>${item.what ? `<div class="initiative-detail"><span class="portfolio-card-type">What I built</span><p>${esc(item.what)}</p></div>` : ''}${item.role ? `<p class="initiative-role"><strong>My role:</strong> ${esc(item.role)}</p>` : ''}${item.impactMetric && item.impactMetric.value ? `<p class="initiative-role"><strong>${esc(item.impactMetric.value)}</strong> ${esc(item.impactMetric.label || '')}</p>` : ''}<span class="portfolio-card-link">Read full introduction →</span></a>`;
+}
+function initiativesHTML(items) { return items.filter(isPublished).map(initiativeHTML).join(''); }
+
+function publicationsHTML(pubs, onlySlugs) {
+  let list = pubs.filter(p => p.status === 'published');
+  if (onlySlugs) list = onlySlugs.map(s => list.find(p => p.slug === s)).filter(Boolean);
+  else list = list.sort((a, b) => b.year - a.year);
+  return list.map(p => `<li><div><strong>${p.url ? extLink(p.url, p.title) : esc(p.title)}</strong><span class="meta"><em>${esc(p.venue)}</em></span></div><span class="year">${esc(p.year)}</span></li>`).join('');
 }
 
-// ---------- Generic detail-page renderer ----------
-// Used by every /news/<slug>/, /projects/<slug>/, /initiatives/<slug>/ page.
-// Admin "Preview" passes an unsaved draft through sessionStorage (same tab only).
-async function renderDetailPage(kind) {
-  const root = document.getElementById('postRoot');
-  if (!root) return;
+function labOutputsHTML(projects, slugs) {
+  return (slugs || []).map(s => projects.find(p => p.slug === s && isPublished(p))).filter(Boolean)
+    .map(p => `<a href="/projects/${p.slug}/" class="lab-output-item"><h4>${esc(p.title)}</h4><span class="output-type">${esc(p.outputType || p.status)}</span></a>`).join('');
+}
 
-  const params = new URLSearchParams(location.search);
-  let item;
+function relatedHTML(item, kind) {
+  const rel = item.related || {};
+  let html = `<h3 class="subhead">Related</h3><div class="related-row">`;
+  if (safeSlug(rel.project)) html += `<a href="/projects/${rel.project}/" class="btn btn-outline btn-sm">Related project →</a>`;
+  if (safeSlug(rel.initiative)) html += `<a href="/initiatives/${rel.initiative}/" class="btn btn-outline btn-sm">Related initiative →</a>`;
+  if (rel.publication) html += `<a href="/write.html" class="btn btn-outline btn-sm">Related publication →</a>`;
+  if (kind === 'news') html += `<a href="/news.html" class="btn btn-outline btn-sm">All insights & news →</a>`;
+  html += `</div>`;
+  return html;
+}
 
-  if (params.get('preview') === '1') {
-    try {
-      const raw = sessionStorage.getItem('previewItem');
-      if (raw) item = JSON.parse(raw);
-    } catch (e) { item = null; }
+function detailCTAHTML(item, kind) {
+  if (kind === 'projects') {
+    return `<aside class="detail-cta"><p class="section-label">Work on this together</p><h3>${item.engage ? `Open to: ${esc(item.engage)}` : 'Interested in this work?'}</h3><p>Tell me what you are trying to achieve. I will reply with whether and how we can work together.</p><a class="btn btn-primary" href="${engageHref('', item.slug)}">Start a conversation →</a></aside>`;
   }
+  return `<aside class="detail-cta"><p class="section-label">Work with me</p><h3>Research, product strategy, responsible AI, speaking.</h3><p>See the ways organisations work with me, or get new essays and updates by email.</p><div class="btn-row"><a class="btn btn-primary" href="/work-with-me.html">Ways to work together →</a><a class="btn btn-outline" href="https://toyaoxie.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe</a></div></aside>`;
+}
 
-  if (!item) {
-    const slug = location.pathname.split('/').filter(Boolean).slice(-1)[0];
-    try {
-      const data = await fetchJSON(`/content/${kind}.json`);
-      item = data.find(i => i.slug === slug && (i.status || i.publishStatus) !== 'archived');
-    } catch (e) {
-      console.error(e);
-      showLoadError(root, 'this page');
-      return;
-    }
-  }
-
-  if (!item) {
-    root.innerHTML = `<p style="color: var(--ink-mid);">This ${esc(kind.slice(0,-1))} isn't available.</p>`;
-    return;
-  }
-
-  document.title = item.seoTitle || `${item.title} — Yao Xie`;
-
-  function setMeta(selector, attr, value) {
-    if (!value) return;
-    let el = document.querySelector(selector);
-    if (!el) {
-      el = document.createElement('meta');
-      if (selector.includes('property=')) el.setAttribute('property', attr);
-      else el.setAttribute('name', attr);
-      document.head.appendChild(el);
-    }
-    el.setAttribute('content', value);
-  }
-  const metaDescription = item.metaDescription || item.summary;
-  const keywordsValue = Array.isArray(item.keywords) ? item.keywords.join(', ') : item.keywords;
-  setMeta('meta[name="description"]', 'description', metaDescription);
-  setMeta('meta[name="keywords"]', 'keywords', keywordsValue);
-  setMeta('meta[property="og:title"]', 'og:title', item.seoTitle || item.title);
-  setMeta('meta[property="og:description"]', 'og:description', metaDescription);
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
-  }
-  canonical.setAttribute('href', `${SITE_ORIGIN}${location.pathname}`);
-
-  let html = kind === 'news'
-    ? newsVisualHTML(item.category, 'hero')
-    : kind === 'initiatives'
-      ? ''
-      : newsVisualHTML(item.outputType || item.status, 'hero');
-
+function detailHTML(kind, item) {
+  let html = '';
   if (kind === 'news') {
+    html += newsVisualHTML(item.category, 'hero');
     html += `<div class="post-meta">${esc(formatDate(item.date))} <span class="cat"> · ${esc(item.category)}</span></div>`;
     html += `<h1 class="post-title">${esc(item.title)}</h1>`;
     html += `<div class="post-body">${paragraphs(item.body || item.summary)}</div>`;
@@ -421,6 +181,7 @@ async function renderDetailPage(kind) {
       html += `<p class="source-link">${extLink(item.source.url, label)}</p>`;
     }
   } else if (kind === 'projects') {
+    html += newsVisualHTML(item.outputType || item.status, 'hero');
     html += `<span class="status">${esc(item.status)}</span>`;
     html += `<h1 class="post-title spaced">${esc(item.title)}</h1>`;
     html += `<div class="post-body">`;
@@ -443,30 +204,133 @@ async function renderDetailPage(kind) {
     html += `</div>`;
     if (item.website) html += `<p class="source-link">${extLink(item.website, 'Visit →')}</p>`;
   }
-
-  html += `<h3 class="subhead">Related</h3><div class="related-row">`;
-  const rel = item.related || {};
-  if (safeSlug(rel.project)) html += `<a href="/projects/${rel.project}/" class="btn btn-outline btn-sm">Related project →</a>`;
-  if (safeSlug(rel.initiative)) html += `<a href="/initiatives/${rel.initiative}/" class="btn btn-outline btn-sm">Related initiative →</a>`;
-  if (rel.publication) html += `<a href="/write.html" class="btn btn-outline btn-sm">Related publication →</a>`;
-  html += `<a href="/work-with-me.html" class="btn btn-primary btn-sm">Work with me →</a>`;
-  html += `</div>`;
-
-  root.innerHTML = html;
+  html += detailCTAHTML(item, kind);
+  html += relatedHTML(item, kind);
+  return html;
 }
 
-// ---------- Boot ----------
-// No inline scripts on any page: decide what to render from the DOM.
-document.addEventListener('DOMContentLoaded', () => {
-  if (document.getElementById('heroHeadline') || document.getElementById('homeNewsList')) renderHomepage();
-  if (document.getElementById('newsGrid')) renderNewsArchive();
-  if (document.getElementById('projectsGrid')) renderProjectArchive();
-  if (document.getElementById('initiativesFeatured') || document.getElementById('initiativesGrid')) renderInitiativeArchive();
-  renderBuildPage();
-  if (document.getElementById('pubList')) renderPublications();
-  const root = document.getElementById('postRoot');
-  if (root) {
-    const kind = root.dataset.kind || (location.pathname.split('/').filter(Boolean)[0] || '');
-    if (['news', 'projects', 'initiatives'].includes(kind)) renderDetailPage(kind);
-  }
-});
+// ============================================================
+// Browser-only below this line.
+// ============================================================
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.querySelector) {
+
+  const fetchJSON = async path => {
+    const res = await fetch(path, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
+    return res.json();
+  };
+
+  // Refresh a pre-rendered region. If the fetch fails, the pre-rendered HTML
+  // simply stays, so a network error no longer means an empty page.
+  const fill = (id, html) => {
+    const el = document.getElementById(id);
+    if (el && html) el.innerHTML = html;
+  };
+
+  const refresh = async () => {
+    const need = id => !!document.getElementById(id);
+    try {
+      if (need('newsGrid') || need('homeNewsList')) {
+        const news = await fetchJSON('/content/news.json');
+        fill('newsGrid', newsGridHTML(news));
+        fill('homeNewsList', newsGridHTML(news, 3));
+      }
+      if (need('buildEmpirical') || need('homeLabOutputs')) {
+        const projects = await fetchJSON('/content/projects.json');
+        Object.keys(BUILD_GROUPS).forEach(g => fill(g, buildGroupHTML(projects, g)));
+        if (need('homeLabOutputs')) {
+          const home = await fetchJSON('/content/homepage.json');
+          fill('homeLabOutputs', labOutputsHTML(projects, home.featuredProjects));
+        }
+      }
+      if (need('buildInitiatives')) fill('buildInitiatives', initiativesHTML(await fetchJSON('/content/initiatives.json')));
+      if (need('pubList')) fill('pubList', publicationsHTML(await fetchJSON('/content/publications.json')));
+      if (need('homeFeaturedPublications')) {
+        const [pubs, home] = await Promise.all([fetchJSON('/content/publications.json'), fetchJSON('/content/homepage.json')]);
+        fill('homeFeaturedPublications', publicationsHTML(pubs, home.featuredPublications));
+      }
+    } catch (e) {
+      console.warn('Live refresh skipped; showing the pre-rendered version.', e);
+    }
+  };
+
+  const renderDetailPage = async kind => {
+    const root = document.getElementById('postRoot');
+    if (!root) return;
+    let item = null;
+    if (new URLSearchParams(location.search).get('preview') === '1') {
+      try { item = JSON.parse(sessionStorage.getItem('previewItem') || 'null'); } catch (e) { item = null; }
+    }
+    if (!item) {
+      const slug = location.pathname.split('/').filter(Boolean).slice(-1)[0];
+      try {
+        const data = await fetchJSON(`/content/${kind}.json`);
+        item = data.find(i => i.slug === slug && (i.status || i.publishStatus) !== 'archived');
+      } catch (e) {
+        console.warn('Live refresh skipped; showing the pre-rendered version.', e);
+        return;
+      }
+    }
+    if (!item) {
+      if (!root.textContent.trim()) root.innerHTML = `<p class="load-error">This page isn't available.</p>`;
+      return;
+    }
+    document.title = item.seoTitle || `${item.title} — Yao Xie`;
+    root.innerHTML = detailHTML(kind, item);
+  };
+
+  // ---------- Enquiry form (Work With Me) ----------
+  // No third-party form service: the form opens the visitor's email app
+  // with a structured message. Nothing is stored or sent by this site.
+  const setupEnquiry = () => {
+    const form = document.getElementById('enquiryForm');
+    if (!form) return;
+    const params = new URLSearchParams(location.search);
+    const type = params.get('type');
+    const project = safeSlug(params.get('project'));
+    if (type && form.elements.type) {
+      const opt = [...form.elements.type.options].find(o => o.value === type);
+      if (opt) form.elements.type.value = type;
+    }
+    if (project && form.elements.message && !form.elements.message.value) {
+      form.elements.message.value = `I'm interested in: ${project.replace(/-/g, ' ')}\n\n`;
+    }
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = form.elements;
+      const to = form.dataset.to;
+      const subject = `[Enquiry] ${f.type.value} — ${f.org.value || f.name.value}`;
+      const body = [
+        `Name: ${f.name.value}`,
+        `Organisation: ${f.org.value}`,
+        `Role: ${f.role.value}`,
+        `Type of work: ${f.type.value}`,
+        `Budget range: ${f.budget.value}`,
+        `Timeline: ${f.timeline.value}`,
+        project ? `Project: ${project}` : '',
+        '',
+        f.message.value,
+      ].filter(l => l !== null).join('\n');
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const note = document.getElementById('enquiryNote');
+      if (note) note.hidden = false;
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    }
+    refresh();
+    const root = document.getElementById('postRoot');
+    if (root && ['news', 'projects', 'initiatives'].includes(root.dataset.kind)) renderDetailPage(root.dataset.kind);
+    setupEnquiry();
+  });
+}

@@ -25,3 +25,8 @@ jobs:
           persist-credentials: false
       - name: Integrity, CSP and secret checks
         run: node scripts/check_site.mjs
+      - name: Pre-rendered pages are up to date
+        if: github.event_name == 'pull_request'
+        run: |
+          node scripts/build.mjs
+          git diff --stat --exit-code || (echo "Run 'node scripts/build.mjs' and commit the result." && exit 1)
