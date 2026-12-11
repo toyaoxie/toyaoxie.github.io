@@ -215,7 +215,7 @@ function buildCardFor(item) {
   return a;
 }
 
-async async function renderBuildPage() {
+async function renderBuildPage() {
   const empiricalEl = document.getElementById('buildEmpirical');
   const foundationsEl = document.getElementById('buildFoundations');
   const productsEl = document.getElementById('buildProducts');
