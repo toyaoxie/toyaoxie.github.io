@@ -105,5 +105,41 @@
       "publication": "aies-2025"
     },
     "outputType": "AI governance framework"
+  },
+  {
+    "slug": "international-healthcare-students-wellbeing",
+    "title": "International Healthcare Students’ Well-being — mixed-methods research",
+    "summary": "Research examining the barriers and facilitators shaping international healthcare students’ well-being, belonging and participation in higher education.",
+    "status": "Published protocol · Mixed-methods research",
+    "problem": "International healthcare students navigate intersecting academic, cultural, linguistic and social conditions. Institutional support needs to account for these interacting contexts rather than treating well-being as an individual issue.",
+    "idea": "Investigate how international healthcare students experience well-being and what barriers and facilitators shape their participation and support needs.",
+    "building": "Research design and protocol development; evidence synthesis; mixed-methods inquiry; development of an institutionally relevant account of barriers, facilitators and support mechanisms.",
+    "stage": "Protocol published in JMIR Research Protocols (2024; 13:e59927). The publication is a research protocol and should not be represented as a report of completed study findings.",
+    "publishStatus": "published",
+    "outputType": "Empirical research · Higher education · Well-being"
+  },
+  {
+    "slug": "contextual-wellbeing-mixed-methods",
+    "title": "Artificial Intelligence for Contextual Well-being — exploratory mixed-methods study",
+    "summary": "A published study protocol exploring how artificial intelligence may support contextual well-being through an exploratory mixed-methods design.",
+    "status": "Published protocol · Exploratory mixed methods",
+    "problem": "AI-enabled well-being interventions need to be understood in relation to the circumstances, capabilities and environments that shape people's lives.",
+    "idea": "Explore the potential of AI for contextual well-being using an exploratory mixed-methods research design.",
+    "building": "Protocol development and research framing connecting contextual well-being, AI-enabled support and mixed-methods investigation.",
+    "stage": "Protocol published in PLoS ONE (2025; 20(5):e0321426). This is a protocol publication, not evidence of completed intervention effectiveness.",
+    "publishStatus": "published",
+    "outputType": "Empirical research · AI · Contextual well-being"
+  },
+  {
+    "slug": "ai-governance-scoping-review",
+    "title": "Organisational AI Governance in Healthcare — scoping review",
+    "summary": "A scoping review mapping organisational AI governance frameworks and instruments, from academic literature and grey literature.",
+    "status": "Evidence synthesis · Scoping review",
+    "problem": "Healthcare organisations face a fragmented landscape of AI governance principles, frameworks and operational instruments, with limited clarity about how governance constructs translate into practice.",
+    "idea": "Map the scope, structure and operational content of organisational AI governance frameworks and instruments in healthcare.",
+    "building": "Academic search and screening; grey-literature mapping; framework and instrument extraction; taxonomy development across governance constructs and thematic domains.",
+    "stage": "Current review dataset: 1,915 academic records identified; 411 full texts assessed as eligible for full-text review; 61 governance frameworks mapped. Grey-literature search identified 104 records and 75 unique instruments. A taxonomy of 26 governance constructs across 8 thematic domains has been developed. These are review-process and mapping outputs, not estimates of intervention effect.",
+    "publishStatus": "published",
+    "outputType": "Scoping review · AI governance · Healthcare"
   }
 ]
