@@ -375,3 +375,14 @@ footer { padding: 3rem 10%; border-top: 1px solid var(--rule); font-size: 12px; 
 .hero-visual img,.about-photo img{display:none!important}
 @media(max-width:1024px){#hero.hero-editorial{grid-template-columns:1fr;padding-top:90px;text-align:left}.hero-editorial .hero-text{align-items:flex-start;padding:2rem 7%}.hero-type-art{margin:1rem 7% 3rem;min-height:420px}.creative-feature,.book-feature,.film-feature{grid-template-columns:1fr;gap:2rem}.book-art{max-width:420px;width:100%;margin:auto}}
 @media(max-width:768px){#hero.hero-editorial{text-align:left}.hero-editorial .hero-text{align-items:flex-start}.hero-type-art{min-height:350px}.film-still{min-height:230px}.film-feature{margin-top:4rem}.book-art{min-height:350px}}
+
+/* ---- added with the security/robustness pass (no inline styles from JS) ---- */
+.post-title { margin-bottom: 1.5rem; }
+.post-title.spaced { margin: 1rem 0 1.5rem; }
+.subhead.first { margin-top: 0; }
+.post-body p + p { margin-top: 1rem; }
+.load-error { color: var(--ink-mid); padding: 1rem 0; }
+#initiativesFeatured .project-card.flagship { max-width: 760px; display: block; text-decoration: none; color: var(--ink); }
+#initiativesFeatured .project-card.flagship h4 { font-size: 22px; }
+.list-ui li a { color: inherit; text-decoration: none; }
+.list-ui li a:hover { text-decoration: underline; }

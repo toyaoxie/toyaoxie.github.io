@@ -23,8 +23,25 @@ const CONTENT_KINDS = {
 };
 
 // ---------- Config / auth ----------
-function cfg(key, fallback) { return localStorage.getItem('cms_' + key) || fallback; }
-function setCfg(key, val) { localStorage.setItem('cms_' + key, val); }
+// The token is kept in sessionStorage by default (gone when the tab closes).
+// It only goes to localStorage if Yao ticks "Remember on this device".
+// Anything else on the toyaoxie.github.io origin shares that storage, so the
+// shorter the token lives in the browser, the smaller the blast radius.
+function cfg(key, fallback) {
+  if (key === 'token') return sessionStorage.getItem('cms_token') || localStorage.getItem('cms_token') || fallback;
+  return localStorage.getItem('cms_' + key) || fallback;
+}
+function setCfg(key, val) {
+  if (key === 'token') {
+    if (!val) return;
+    const remember = document.getElementById('setupRemember');
+    if (remember && remember.checked) { localStorage.setItem('cms_token', val); sessionStorage.removeItem('cms_token'); }
+    else { sessionStorage.setItem('cms_token', val); localStorage.removeItem('cms_token'); }
+    return;
+  }
+  localStorage.setItem('cms_' + key, val);
+}
+function escAttr(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 function isConfigured() { return !!cfg('token', ''); }
 function repoOwner() { return cfg('owner', 'toyaoxie'); }
 function repoName() { return cfg('repo', 'toyaoxie.github.io'); }
@@ -237,7 +254,7 @@ function renderFirstRun() {
       <div class="admin-banner warn">
         You'll need a GitHub <strong>fine-grained personal access token</strong> scoped to just this one repository,
         with <strong>Contents: Read and write</strong> permission. Create one at
-        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com/settings/personal-access-tokens/new</a>.
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.
         Treat it like a password — it's stored only in this browser, and grants write access to your site.
       </div>
       <div class="admin-field">
@@ -254,7 +271,10 @@ function renderFirstRun() {
       </div>
       <div class="admin-field">
         <label>Personal access token</label>
-        <input type="text" id="setupToken" placeholder="github_pat_...">
+        <input type="password" id="setupToken" placeholder="github_pat_..." autocomplete="off">
+      </div>
+      <div class="admin-field">
+        <label><input type="checkbox" id="setupRemember"> Remember on this device (only on your own computer)</label>
       </div>
       <div class="admin-form-actions">
         <button class="btn btn-primary" id="setupSaveBtn">Connect</button>
@@ -282,19 +302,22 @@ function renderSettings() {
     <div class="admin-card">
       <div class="admin-field">
         <label>GitHub username</label>
-        <input type="text" id="setupOwner" value="${repoOwner()}">
+        <input type="text" id="setupOwner" value="${escAttr(repoOwner())}">
       </div>
       <div class="admin-field">
         <label>Repository name</label>
-        <input type="text" id="setupRepo" value="${repoName()}">
+        <input type="text" id="setupRepo" value="${escAttr(repoName())}">
       </div>
       <div class="admin-field">
         <label>Branch</label>
-        <input type="text" id="setupBranch" value="${repoBranch()}">
+        <input type="text" id="setupBranch" value="${escAttr(repoBranch())}">
       </div>
       <div class="admin-field">
         <label>Personal access token</label>
-        <input type="text" id="setupToken" value="${cfg('token','')}">
+        <input type="password" id="setupToken" placeholder="Leave blank to keep the current token" autocomplete="off">
+      </div>
+      <div class="admin-field">
+        <label><input type="checkbox" id="setupRemember" ${localStorage.getItem('cms_token') ? 'checked' : ''}> Remember on this device (only on your own computer)</label>
       </div>
       <div class="admin-form-actions">
         <button class="btn btn-primary" id="setupSaveBtn">Save</button>
@@ -311,6 +334,7 @@ function renderSettings() {
   });
   document.getElementById('setupForgetBtn').addEventListener('click', () => {
     localStorage.removeItem('cms_token');
+    sessionStorage.removeItem('cms_token');
     nav('#/');
   });
 }
