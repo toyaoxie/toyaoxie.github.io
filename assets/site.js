@@ -216,10 +216,11 @@ function buildCardFor(item) {
 }
 
 async function renderBuildPage() {
+  const empiricalEl = document.getElementById('buildEmpirical');
   const foundationsEl = document.getElementById('buildFoundations');
   const productsEl = document.getElementById('buildProducts');
   const initiativesEl = document.getElementById('buildInitiatives');
-  if (!foundationsEl && !productsEl && !initiativesEl) return;
+  if (!empiricalEl && !foundationsEl && !productsEl && !initiativesEl) return;
 
   function portfolioCard(item, kind) {
     const a = document.createElement('a');
@@ -242,11 +243,14 @@ async function renderBuildPage() {
       fetchJSON('/content/initiatives.json')
     ]);
     const publishedProjects = projects.filter(p => p.publishStatus === 'published');
+    const empiricalSlugs = ['international-healthcare-students-wellbeing','contextual-wellbeing-mixed-methods','ai-governance-scoping-review'];
+    const empirical = empiricalSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
     const foundationSlugs = ['wellbeing-builder','contextwell-system','gates-governance','ai-contextual-framework'];
     const productSlugs = ['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary'];
     const foundations = foundationSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
     const products = productSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
 
+    if (empiricalEl) empirical.forEach(item => empiricalEl.appendChild(portfolioCard(item, 'empirical')));
     if (foundationsEl) foundations.forEach(item => foundationsEl.appendChild(portfolioCard(item, 'foundation')));
     if (productsEl) products.forEach(item => productsEl.appendChild(portfolioCard(item, 'product')));
 
