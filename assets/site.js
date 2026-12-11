@@ -243,7 +243,7 @@ async function renderBuildPage() {
       fetchJSON('/content/initiatives.json')
     ]);
     const publishedProjects = projects.filter(p => p.publishStatus === 'published');
-    const empiricalSlugs = ['international-healthcare-students-wellbeing','contextual-wellbeing-mixed-methods','ai-governance-scoping-review'];
+    const empiricalSlugs = ['contextwell-clinical-trial-nct07009964','international-healthcare-students-wellbeing','contextual-wellbeing-mixed-methods','ai-governance-scoping-review'];
     const empirical = empiricalSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
     const foundationSlugs = ['wellbeing-builder','contextwell-system','gates-governance','ai-contextual-framework'];
     const productSlugs = ['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary'];
