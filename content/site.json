@@ -12,6 +12,12 @@
     "contextwell": "https://toyaoxie.github.io/contextwell/",
     "book": "https://www.amazon.com/dp/B0HNW2Z32Q",
     "film": "https://www.youtube.com/watch?v=CBKrf0fgGQY",
-    "soundtrack": "https://www.youtube.com/watch?v=lFOn4gUBeCg"
+    "soundtrack": "https://www.youtube.com/watch?v=lFOn4gUBeCg",
+    "x": ""
+  },
+  "xHandle": "",
+  "verification": {
+    "google": "",
+    "bing": ""
   }
 }

@@ -43,6 +43,8 @@ const content = {
 const ORIGIN = site.origin;
 const VERSION = createHash('sha256').update(siteJs).update(read('assets/style.css')).digest('hex').slice(0, 10);
 const esc = R.esc;
+const X_URL = site.links.x || (site.xHandle ? `https://x.com/${site.xHandle}` : '');
+const PERSON_SAME_AS_EXTRA = X_URL ? [X_URL] : [];
 
 // ---------- Security headers (as meta; Pages cannot send headers) ----------
 const CSP_SITE = [
@@ -97,9 +99,20 @@ const ext = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopen
 const FOOTER = `<footer class="site-footer"><div class="footer-grid">
 <div class="footer-brand"><a href="/" class="nav-logo">Yao Xie</a><p>Researcher and builder working across AI, digital health, well-being and creative work.</p></div>
 <div><p class="footer-h">Explore</p>${NAV.slice(1).map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}<a href="/work-with-me.html">Work With Me</a></div>
-<div><p class="footer-h">Elsewhere</p>${ext(site.links.scholar, 'Google Scholar')}${ext(site.links.linkedin, 'LinkedIn')}${ext(site.links.youtube, 'YouTube')}${ext(site.links.substack, 'Substack')}</div>
+<div><p class="footer-h">Elsewhere</p>${ext(site.links.scholar, 'Google Scholar')}${ext(site.links.linkedin, 'LinkedIn')}${ext(site.links.youtube, 'YouTube')}${ext(site.links.substack, 'Substack')}${X_URL ? ext(X_URL, 'X') : ''}</div>
 <div><p class="footer-h">Newsletter</p><p>Essays and updates on AI, health, well-being and creative work.</p><a class="btn btn-primary btn-sm" href="${esc(site.links.subscribe)}" target="_blank" rel="noopener noreferrer">Subscribe free →</a></div>
 </div><div class="footer-base"><span>© ${new Date().getFullYear()} Yao Xie</span><a href="/work-with-me.html#enquire">Get in touch →</a></div></footer>`;
+
+// ---------- Per-page SEO (titles ~60 chars, descriptions ~155) ----------
+const PAGE_META = {
+  'index.html': { title: 'Yao Xie — AI & Digital Health Researcher and Product Builder', description: 'PhD researcher at University College Dublin working on AI in digital health, well-being and responsible AI. Research, AI prototypes, poetry and film. Open to roles.' },
+  'about.html': { title: 'About Yao Xie — Digital Health & Responsible AI Researcher', description: 'Background, publications, recognition and skills of Yao Xie: digital health and well-being research at UCD, AI governance, product building and creative work.' },
+  'build.html': { title: 'Research & Projects — Yao Xie | Digital Health, AI, Well-being', description: 'Studies, frameworks and AI products by Yao Xie: a registered clinical trial, peer-reviewed research, ContextComm, Unstuck and ContextWell Lab initiatives.' },
+  'write.html': { title: 'Poetry, Books & Film — Yao Xie | Arts & Publishing', description: 'Poetry collection, poetry film and soundtrack, and independent publishing by Yao Xie. Readings, screenings, translation and creative collaborations.' },
+  'news.html': { title: 'Insights, Talks & News — Yao Xie', description: 'Essays, talks, video and news from Yao Xie on AI in healthcare, digital health, responsible AI governance, well-being and creative work.' },
+  'work-with-me.html': { title: 'Work With Yao Xie — Roles & Collaborations in AI and Health', description: 'Yao Xie is open to roles in AI and digital health, research and responsible AI, and to research collaborations, advisory work, speaking and creative projects.' },
+};
+const OG_IMAGE = ORIGIN + '/assets/og/default.jpg';
 
 // ---------- Helpers ----------
 function walk(dir) {
@@ -120,16 +133,32 @@ function setHeadTag(html, re, tag) {
 function setMeta(html, { title, description, url, type, image }) {
   if (title) html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
   if (description) html = setHeadTag(html, /<meta name="description"[^>]*>/i, `<meta name="description" content="${esc(description)}">`);
-  if (title) html = setHeadTag(html, /<meta property="og:title"[^>]*>/i, `<meta property="og:title" content="${esc(title)}">`);
-  if (description) html = setHeadTag(html, /<meta property="og:description"[^>]*>/i, `<meta property="og:description" content="${esc(description)}">`);
-  if (url) {
-    html = setHeadTag(html, /<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(url)}">`);
-    html = setHeadTag(html, /<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${esc(url)}">`);
+  title = title || (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1];
+  if (!description) { const m = html.match(/<meta name="description" content="([^"]*)"/i); description = m && m[1]; }
+  const raw = v => String(v || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  const t = raw(title), d = raw(description), img = image || OG_IMAGE;
+  const tags = [
+    ['property', 'og:title', t], ['property', 'og:description', d], ['property', 'og:type', type || 'website'],
+    ['property', 'og:url', url], ['property', 'og:image', img], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', 'Yao Xie — research, AI and digital health, creative work'], ['property', 'og:site_name', 'Yao Xie'], ['property', 'og:locale', 'en_IE'],
+    ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:title', t], ['name', 'twitter:description', d], ['name', 'twitter:image', img],
+    ['name', 'twitter:site', site.xHandle ? '@' + site.xHandle : ''], ['name', 'twitter:creator', site.xHandle ? '@' + site.xHandle : ''],
+  ];
+  for (const [attr, key, value] of tags) {
+    const re = new RegExp(`<meta ${attr}="${key.replace(/[:.]/g, '\\$&')}"[^>]*>\\s*`, 'gi');
+    html = html.replace(re, '');
+    if (value) html = html.replace(/<\/head>/i, `<meta ${attr}="${key}" content="${esc(value)}">\n</head>`);
   }
-  html = setHeadTag(html, /<meta property="og:type"[^>]*>/i, `<meta property="og:type" content="${type || 'website'}">`);
-  html = setHeadTag(html, /<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="${esc(image || ORIGIN + '/yao-xie.png')}">`);
-  html = setHeadTag(html, /<meta name="twitter:card"[^>]*>/i, `<meta name="twitter:card" content="summary">`);
+  if (url) html = setHeadTag(html, /<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(url)}">`);
   return html;
+}
+function setVerification(html) {
+  html = html.replace(/<meta name="(google-site-verification|msvalidate\.01)"[^>]*>\s*/g, '');
+  const v = site.verification || {};
+  const add = [];
+  if (v.google) add.push(`<meta name="google-site-verification" content="${esc(v.google)}">`);
+  if (v.bing) add.push(`<meta name="msvalidate.01" content="${esc(v.bing)}">`);
+  return add.length ? html.replace(/<\/head>/i, `${add.join('\n')}\n</head>`) : html;
 }
 function setJsonLd(html, data) {
   const tag = `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -177,8 +206,18 @@ const PERSON = {
   affiliation: { '@type': 'CollegeOrUniversity', name: 'University College Dublin' },
   knowsLanguage: ['zh', 'en', 'th'],
   knowsAbout: ['Digital health', 'Artificial intelligence', 'Responsible AI governance', 'Well-being science', 'Public health', 'Healthcare communication', 'Poetry'],
-  sameAs: [site.links.scholar, site.links.linkedin, site.links.youtube, site.links.substack],
+  sameAs: [site.links.scholar, site.links.linkedin, site.links.youtube, site.links.substack, ...PERSON_SAME_AS_EXTRA],
 };
+
+// ---------- Selected X posts, republished natively (no X script) ----------
+const posts = json('content/posts.json');
+function xPostsHTML() {
+  const list = R.sortByDateDesc(posts.filter(p => p.text && /^https:\/\/(x|twitter)\.com\//.test(p.url || '')));
+  if (!list.length) return '';
+  const cards = list.map(p => `<article class="x-post"><div>${R.paragraphs(p.text)}</div><div class="x-post-meta"><span>${esc(R.formatDate(p.date))}</span><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>`).join('');
+  const follow = X_URL ? `<a href="${esc(X_URL)}" target="_blank" rel="noopener noreferrer" class="explore-link">Follow on X →</a>` : '';
+  return `<section class="alt" id="from-x"><p class="section-label">From X</p><h2>Short notes <em>& threads.</em></h2><div class="x-grid">${cards}</div><div class="block-links">${follow}</div></section>`;
+}
 
 // ---------- Render every page ----------
 const pages = [];
@@ -200,6 +239,7 @@ for (const file of walk(ROOT)) {
   html = setRegion(html, 'buildInitiatives', R.initiativesHTML(content.initiatives));
   html = setRegion(html, 'pubList', R.publicationsHTML(content.publications));
   html = setRegion(html, 'homeFeaturedPublications', R.publicationsHTML(content.publications, content.homepage.featuredPublications));
+  html = setRegion(html, 'xPosts', xPostsHTML());
   html = setRegion(html, 'heroHeadline', R.inlineRich(content.homepage.heroHeadline));
   html = setRegion(html, 'heroDescription', esc(content.homepage.heroDescription));
   html = setRegion(html, 'homeLabOutputs', R.labOutputsHTML(content.projects, content.homepage.featuredProjects));
@@ -223,8 +263,8 @@ for (const file of walk(ROOT)) {
     }
   } else if (!admin && !rel.includes('_template') && rel !== '404.html' && rel !== 'think.html') {
     const path = rel === 'index.html' ? '/' : '/' + rel;
-    html = setMeta(html, { url: ORIGIN + path });
-    if (rel === 'index.html') html = setJsonLd(html, PERSON);
+    html = setMeta(html, { url: ORIGIN + path, ...(PAGE_META[rel] || {}) });
+    if (rel === 'index.html') { html = setJsonLd(html, PERSON); html = setVerification(html); }
     pages.push({ url: ORIGIN + path, lastmod: null });
   }
 

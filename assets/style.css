@@ -555,3 +555,10 @@ main { display: block; }
 }
 @media (max-width: 1100px) { .nav-links .nav-cta { padding: 14px 2rem; } }
 .lede + .signals-grid, .lede + .offer-grid { margin-top: 1.5rem; } #roles .evidence-list { margin-bottom: 2rem; }
+.x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+.x-post { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem; background: var(--warm-white); border: 1px solid var(--rule); border-radius: 4px; }
+.x-post p { font-size: 15px; color: var(--ink); line-height: 1.6; }
+.x-post-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); }
+.x-post-meta a { color: var(--accent); text-decoration: none; }
+@media (max-width: 1024px) { .x-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) { .x-grid { grid-template-columns: 1fr; } }
