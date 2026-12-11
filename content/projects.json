@@ -159,5 +159,17 @@
     },
     "registryUrl": "https://clinicaltrials.gov/study/NCT07009964",
     "registryId": "NCT07009964"
+  },
+  {
+    "slug": "independent-publishing-amazon-kdp",
+    "title": "Independent Publishing — Amazon KDP",
+    "summary": "Independently developed and published nine products through Amazon Kindle Direct Publishing, managing the process from concept and content production to publication and online distribution. The portfolio has generated customer orders.",
+    "status": "9 products published · Sales generated",
+    "problem": "Turning original ideas and content into finished products requires more than writing: it involves product definition, production, publishing operations, discoverability and distribution.",
+    "idea": "Build and launch a portfolio of independently created publishing products through Amazon KDP, taking ownership of the end-to-end self-publishing process.",
+    "building": "Product ideation and development; content creation and editing; product preparation and publishing through Amazon KDP; listing setup, positioning and discoverability; independent launch and ongoing product management.",
+    "stage": "Nine products independently developed and published through Amazon KDP. The portfolio has generated customer orders, providing initial evidence of market demand. Sales volume and revenue are not stated.",
+    "publishStatus": "published",
+    "outputType": "Independent publishing · Digital products"
   }
 ]
