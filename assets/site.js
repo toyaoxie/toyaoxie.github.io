@@ -215,7 +215,7 @@ function buildCardFor(item) {
   return a;
 }
 
-async function renderBuildPage() {
+async async function renderBuildPage() {
   const empiricalEl = document.getElementById('buildEmpirical');
   const foundationsEl = document.getElementById('buildFoundations');
   const productsEl = document.getElementById('buildProducts');
@@ -246,7 +246,7 @@ async function renderBuildPage() {
     const empiricalSlugs = ['contextwell-clinical-trial-nct07009964','international-healthcare-students-wellbeing','contextual-wellbeing-mixed-methods','ai-governance-scoping-review'];
     const empirical = empiricalSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
     const foundationSlugs = ['wellbeing-builder','contextwell-system','gates-governance','ai-contextual-framework'];
-    const productSlugs = ['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary'];
+    const productSlugs = ['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary','independent-publishing-amazon-kdp'];
     const foundations = foundationSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
     const products = productSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
 
