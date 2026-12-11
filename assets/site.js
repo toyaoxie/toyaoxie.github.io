@@ -134,8 +134,12 @@ function buildGroupHTML(projects, group) {
   return (BUILD_GROUPS[group] || []).map(slug => pub.find(p => p.slug === slug)).filter(Boolean).map(portfolioCardHTML).join('');
 }
 
+function affiliationBadgeHTML(item) {
+  const a = item.affiliation;
+  return a && a.label ? `<span class="affiliation-badge" title="${esc(a.name || a.label)}">${esc(a.label)}</span>` : '';
+}
 function initiativeHTML(item) {
-  return `<a class="portfolio-initiative" href="/initiatives/${safeSlug(item.slug)}/"><div><span class="status">${esc(item.status || '')}</span><h3>${esc(item.title)}</h3></div><p>${esc(item.overview || item.summary || '')}</p>${item.what ? `<div class="initiative-detail"><span class="portfolio-card-type">What I built</span><p>${esc(item.what)}</p></div>` : ''}${item.role ? `<p class="initiative-role"><strong>My role:</strong> ${esc(item.role)}</p>` : ''}${item.impactMetric && item.impactMetric.value ? `<p class="initiative-role"><strong>${esc(item.impactMetric.value)}</strong> ${esc(item.impactMetric.label || '')}</p>` : ''}<span class="portfolio-card-link">Read full introduction →</span></a>`;
+  return `<a class="portfolio-initiative" href="/initiatives/${safeSlug(item.slug)}/"><div><span class="status">${esc(item.status || '')}</span><h3>${esc(item.title)}</h3>${affiliationBadgeHTML(item)}</div><p>${esc(item.overview || item.summary || '')}</p>${item.what ? `<div class="initiative-detail"><span class="portfolio-card-type">What I built</span><p>${esc(item.what)}</p></div>` : ''}${item.role ? `<p class="initiative-role"><strong>My role:</strong> ${esc(item.role)}</p>` : ''}${item.impactMetric && item.impactMetric.value ? `<p class="initiative-role"><strong>${esc(item.impactMetric.value)}</strong> ${esc(item.impactMetric.label || '')}</p>` : ''}<span class="portfolio-card-link">Read full introduction →</span></a>`;
 }
 function initiativesHTML(items) { return items.filter(isPublished).map(initiativeHTML).join(''); }
 
@@ -195,6 +199,10 @@ function detailHTML(kind, item) {
   } else if (kind === 'initiatives') {
     html += `<span class="status">${esc(item.status)}</span>`;
     html += `<h1 class="post-title spaced">${esc(item.title)}</h1>`;
+    if (item.affiliation && item.affiliation.label) {
+      const a = item.affiliation;
+      html += `<p class="affiliation-line">${affiliationBadgeHTML(item)} ${a.url ? extLink(a.url, a.name || a.label) : esc(a.name || '')}</p>`;
+    }
     if (item.impactMetric && item.impactMetric.value) {
       html += `<div class="impact-metric"><span class="num">${esc(item.impactMetric.value)}</span><span class="label">${esc(item.impactMetric.label || '')}</span></div>`;
     }
