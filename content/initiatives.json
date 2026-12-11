@@ -2,12 +2,12 @@
   {
     "slug": "contextwell",
     "title": "ContextWell Lab",
-    "summary": "An independent research and innovation initiative exploring human-centred AI, well-being and human capability — translating research into frameworks, systems and real-world applications.",
-    "status": "Founded · Ongoing",
+    "summary": "An independent research and innovation initiative exploring human-centred AI, contextual well-being and human capability — translating original research into frameworks, systems and real-world applications.",
+    "status": "Founder · Ongoing",
     "image": "/yao-xie.png",
-    "overview": "ContextWell Lab is an independent research initiative focused on human-centred AI and well-being — translating the Spectrum of Contextual Well-being into applied AI systems and concrete clinical outcomes.",
-    "what": "Research, system design and prototyping around agency-preserving AI in high-pressure environments, starting with medical education.",
-    "role": "Founder and director — setting research direction, leading system development, and executing within a lean structure.",
+    "overview": "ContextWell Lab is an independent research-and-build initiative focused on human-centred AI, contextual well-being and human capability. It connects original conceptual work with applied tools, prototypes and decision-support systems.",
+    "what": "Research direction, framework development, product strategy, system design and prototyping across health, education and other high-stakes environments.",
+    "role": "Founder — originating the research agenda, defining product direction and leading end-to-end development.",
     "website": "https://toyaoxie.github.io/contextwell/",
     "featured": true,
     "publishStatus": "published"
@@ -15,18 +15,15 @@
   {
     "slug": "isla-society",
     "title": "ISLA Society",
-    "summary": "A university society I founded at the University of Galway, created to support international scholars and students through community building, connection and collaborative opportunities.",
+    "summary": "A university society founded to support international scholars and students through community building, connection and collaborative opportunities.",
     "status": "Founded · University of Galway",
     "image": "/yao-xie.png",
-    "overview": "ISLA Society is a university society I founded at the University of Galway to support international scholars and students through community building, connection and collaborative opportunities. The society grew into a community reaching 500+ people, creating opportunities for international students and scholars to connect, share experiences and build a stronger academic community.",
-    "what": "Institutional funding applications, digital strategy, and community initiatives for international scholars.",
-    "role": "Founder — built a strategic team, secured institutional funding, and led cross-functional work in digital strategy.",
+    "overview": "Founded at the University of Galway, ISLA Society created opportunities for international scholars and students to connect, share experiences and build a stronger academic community. The community reached more than 500 people.",
+    "what": "Community strategy, institutional funding applications, digital engagement and collaborative initiatives.",
+    "role": "Founder — built a team, secured institutional support and led cross-functional community development.",
     "website": null,
     "featured": false,
     "publishStatus": "published",
-    "impactMetric": {
-      "value": "500+",
-      "label": "people reached"
-    }
+    "impactMetric": {"value": "500+", "label": "people reached"}
   }
 ]

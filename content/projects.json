@@ -1,34 +1,54 @@
 [
   {
-    "slug": "contextwell-system",
-    "title": "ContextWell system",
-    "summary": "Translating the Spectrum of Contextual Well-being framework into an applied AI system for high-pressure environments such as medical education.",
-    "status": "Building",
-    "problem": "High-pressure environments — like medical education — often ask people to make good decisions without giving them the contextual support to do so.",
-    "idea": "Model well-being as a functional capacity, using the Spectrum of Contextual Well-being (SCW) to map how perception and judgment shift across different environments.",
-    "building": "An applied AI system that turns the SCW framework into adaptive feedback for people working under pressure, starting with medical education.",
-    "stage": "In active development as part of ContextWell Lab.",
+    "slug": "contextcomm",
+    "title": "ContextComm — AI communication simulation",
+    "summary": "An AI-powered simulation platform for healthcare education and life-sciences communication, designed around contextual dialogue, realistic role-play and evidence-linked formative feedback.",
+    "status": "Prototype · Active development",
+    "problem": "Healthcare and life-sciences professionals need to practise complex conversations — with patients, families, interpreters and clinical colleagues — in settings where communication quality has real consequences. Generic chatbots rarely reproduce these contextual demands or provide structured, actionable feedback.",
+    "idea": "Build a simulation platform with two connected product lines: Clinical Education and Pharma & Life Sciences. Scenarios adapt to communication context, participant roles and task requirements.",
+    "building": "Product strategy and roadmap; scenario and rubric design; multi-party dialogue logic; curriculum integration; user-facing experience; implementation and automated testing. The Clinical Education prototype includes a discharge-education scenario with optional family participation and explicit clinical safety boundaries.",
+    "stage": "Active prototype development. Feature work and documentation are maintained in a dedicated GitHub branch and pull request; this is not represented as a production deployment or validated competency assessment.",
     "publishStatus": "published",
-    "related": {
-      "initiative": "contextwell",
-      "publication": null
-    },
-    "outputType": "Applied AI system"
+    "related": {"initiative": "contextwell", "publication": null},
+    "outputType": "AI product · Healthcare communication"
+  },
+  {
+    "slug": "gates-governance",
+    "title": "GATES — Global AI Governance, Trust and Ethics for Sustainable Health",
+    "summary": "A research programme examining how AI governance can be translated into practical, context-sensitive arrangements for sustainable health systems.",
+    "status": "Research · Funded programme",
+    "problem": "High-level AI principles do not automatically translate into operational governance across different health-system contexts, institutions and resource environments.",
+    "idea": "Connect governance principles with real-world institutional conditions, stakeholder perspectives and implementation mechanisms.",
+    "building": "Research activities include evidence mapping, stakeholder analysis, expert consultation and the development of an AI Governance Simulator, with Ireland and Malawi as focal contexts.",
+    "stage": "Research programme supported by Research Ireland COALESCE/2025/4644. Project participation and outputs should be described according to the user's formal role and verified project record.",
+    "publishStatus": "published",
+    "related": {"initiative": "contextwell", "publication": null},
+    "outputType": "AI governance · Global health"
+  },
+  {
+    "slug": "contextwell-system",
+    "title": "ContextWell — applied well-being systems",
+    "summary": "Translating the Spectrum of Contextual Well-being and Well-being Efficacy into applied AI-enabled tools and design approaches.",
+    "status": "MVP · Research and development",
+    "problem": "Digital systems often treat well-being as an isolated outcome rather than a capability shaped by people, environments, institutions and decisions.",
+    "idea": "Model well-being as a contextual and actionable capability, then derive design requirements and decision support from that model.",
+    "building": "Conceptual framework development, well-being efficacy capability work, AI-enhanced intervention design and prototyping.",
+    "stage": "White paper and MVP completed; further validation and real-world evaluation remain distinct next steps.",
+    "publishStatus": "published",
+    "related": {"initiative": "contextwell", "publication": null},
+    "outputType": "Research-to-product system"
   },
   {
     "slug": "ai-contextual-framework",
-    "title": "AI Contextual Framework",
-    "summary": "A zoning approach to AI governance, reframing oversight as a dimension of well-being efficacy — presented at AAAI/ACM AIES 2025.",
-    "status": "Researching",
-    "problem": "AI governance is often framed purely as compliance — a checklist rather than a design principle that actually protects the people affected.",
-    "idea": "A zoning approach that reframes human oversight as a dimension of well-being efficacy, not just a regulatory requirement.",
-    "building": "A conceptual framework, presented at AAAI/ACM AIES 2025, intended to inform how agency-preserving AI systems get designed and evaluated.",
+    "title": "AI Contextual Framework: A Zoning Approach",
+    "summary": "A framework reframing human oversight as a contextual dimension of well-being efficacy and responsible AI design.",
+    "status": "Published · Presented",
+    "problem": "AI governance is often framed as compliance rather than as a design principle that protects the agency and well-being of people affected by AI systems.",
+    "idea": "A zoning approach that treats human oversight as a dimension of well-being efficacy, not merely a regulatory requirement.",
+    "building": "Conceptual framework development and academic dissemination at the AAAI/ACM Conference on AI, Ethics, and Society.",
     "stage": "Published and presented; being extended into applied design guidance.",
     "publishStatus": "published",
-    "related": {
-      "initiative": null,
-      "publication": "aies-2025"
-    },
-    "outputType": "Research framework"
+    "related": {"initiative": null, "publication": "aies-2025"},
+    "outputType": "AI governance framework"
   }
 ]
