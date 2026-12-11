@@ -251,7 +251,7 @@ async function renderBuildPage() {
     const products = productSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
 
     if (empiricalEl) empirical.forEach(item => empiricalEl.appendChild(portfolioCard(item, 'empirical')));
-    if (foundationsEl) foundations.forEach(item => foundationsEl.appendChild(portfolioCard(item, 'foundation'));
+    if (foundationsEl) foundations.forEach(item => foundationsEl.appendChild(portfolioCard(item, 'foundation')));
     if (productsEl) products.forEach(item => productsEl.appendChild(portfolioCard(item, 'product')));
 
     if (initiativesEl) {
