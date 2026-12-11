@@ -216,16 +216,56 @@ function buildCardFor(item) {
 }
 
 async function renderBuildPage() {
-  const currentContainer = document.getElementById('buildCurrent');
-  const pastContainer = document.getElementById('buildPast');
-  if (!currentContainer && !pastContainer) return;
+  const foundationsEl = document.getElementById('buildFoundations');
+  const productsEl = document.getElementById('buildProducts');
+  const initiativesEl = document.getElementById('buildInitiatives');
+  if (!foundationsEl && !productsEl && !initiativesEl) return;
+
+  function portfolioCard(item, kind) {
+    const a = document.createElement('a');
+    a.className = 'portfolio-card';
+    a.href = `/projects/${item.slug}/`;
+    a.innerHTML = `
+      <div class="portfolio-card-top">
+        <span class="portfolio-card-type">${item.outputType || 'Project'}</span>
+        <span class="portfolio-card-status">${item.status || ''}</span>
+      </div>
+      <h3>${item.title}</h3>
+      <p>${item.summary || ''}</p>
+      <span class="portfolio-card-link">Explore case study →</span>`;
+    return a;
+  }
+
   try {
-    const items = (await fetchJSON('/content/initiatives.json')).filter(i => i.publishStatus === 'published');
-    const current = items.filter(i => i.featured);
-    const past = items.filter(i => !i.featured);
-    if (currentContainer) current.forEach(item => currentContainer.appendChild(buildCardFor(item)));
-    if (pastContainer) past.forEach(item => pastContainer.appendChild(buildCardFor(item)));
-  } catch (e) { console.error(e); }
+    const [projects, initiatives] = await Promise.all([
+      fetchJSON('/content/projects.json'),
+      fetchJSON('/content/initiatives.json')
+    ]);
+    const publishedProjects = projects.filter(p => p.publishStatus === 'published');
+    const foundationSlugs = ['wellbeing-builder','contextwell-system','gates-governance','ai-contextual-framework'];
+    const productSlugs = ['contextcomm','unstuck-communication-coach','pure-light-dharma-sanctuary'];
+    const foundations = foundationSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
+    const products = productSlugs.map(slug => publishedProjects.find(p => p.slug === slug)).filter(Boolean);
+
+    if (foundationsEl) foundations.forEach(item => foundationsEl.appendChild(portfolioCard(item, 'foundation')));
+    if (productsEl) products.forEach(item => productsEl.appendChild(portfolioCard(item, 'product')));
+
+    if (initiativesEl) {
+      const publishedInitiatives = initiatives.filter(i => i.publishStatus === 'published');
+      publishedInitiatives.forEach(item => {
+        const a = document.createElement('a');
+        a.className = 'portfolio-initiative';
+        a.href = `/initiatives/${item.slug}/`;
+        a.innerHTML = `
+          <div><span class="status">${item.status || ''}</span><h3>${item.title}</h3></div>
+          <p>${item.summary || ''}</p>
+          <span class="portfolio-card-link">Explore →</span>`;
+        initiativesEl.appendChild(a);
+      });
+    }
+  } catch (e) {
+    console.error('Build page render failed:', e);
+  }
 }
 
 // ---------- Publications (Write page) ----------
