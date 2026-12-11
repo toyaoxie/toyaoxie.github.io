@@ -1,16 +1,17 @@
 {
-  "heroHeadline": "I study how humans live with complexity — and <em>make things</em> that help us see it differently.",
-  "heroDescription": "My work moves between research, systems design, writing and multimedia: from contextual well-being and AI governance to poetry and film.",
-  "heroButtonLabel": "Explore my research & projects",
+  "heroHeadline": "I turn complex human challenges into <em>research, products and systems</em> that work in the real world.",
+  "heroDescription": "Researcher, product builder and founder working across AI, healthcare, public health and human well-being. I move from evidence and strategy to product design, technical execution, communication and creative work.",
+  "heroButtonLabel": "Explore selected work",
   "heroButtonLink": "/build.html",
-  "territoryLine": "Curiosity is a method. Making is a way of thinking.",
+  "territoryLine": "Research deeply. Think across systems. Build what does not yet exist.",
   "featuredInitiative": "contextwell",
-  "featuredProjects": ["ai-contextual-framework", "contextwell-system"],
+  "featuredProjects": ["contextcomm", "contextwell-system", "gates-governance"],
   "featuredPublications": ["who-bulletin-2025", "aies-2025"],
   "currently": [
-    {"title":"PhD Research","meta":"School of Medicine, University College Dublin"},
-    {"title":"ContextWell Lab","meta":"founder & director"},
-    {"title":"Digital Multimedia","meta":"writing, film and independent creative practice"}
+    {"title":"ContextWell Lab","meta":"Founder · Research, innovation and applied AI"},
+    {"title":"ContextComm","meta":"Product strategy, simulation design and technical build"},
+    {"title":"GATES","meta":"AI governance research for health systems"},
+    {"title":"PhD Research","meta":"School of Medicine, University College Dublin"}
   ],
-  "buildIntro": "I research how context shapes human capacity, well-being and decision-making in an increasingly intelligent world. Through ContextWell Lab, I translate ideas into frameworks, tools and applied experiments."
+  "buildIntro": "I lead research-to-product work: identifying consequential problems, building the evidence base, shaping product strategy and translating ideas into usable systems. My work spans healthcare communication, human-centred AI, well-being and responsible governance."
 }
