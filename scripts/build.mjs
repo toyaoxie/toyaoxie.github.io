@@ -51,12 +51,12 @@ const CSP_SITE = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://api.web3forms.com",
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
   "media-src 'self' https:",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' mailto:",
+  "form-action 'self' https://api.web3forms.com",
   'upgrade-insecure-requests',
 ].join('; ');
 const CSP_ADMIN = [
@@ -264,6 +264,11 @@ for (const file of walk(ROOT)) {
     const path = rel === 'index.html' ? '/' : '/' + rel;
     html = setMeta(html, { url: ORIGIN + path, ...(PAGE_META[rel] || {}) });
     if (rel === 'index.html') { html = setJsonLd(html, PERSON); html = setVerification(html); }
+    if (rel === 'work-with-me.html') {
+      // Public form key (Web3Forms keys are meant to sit in the page; the inbox address never does).
+      const key = String((site.contactForm || {}).accessKey || '').replace(/[^A-Za-z0-9-]/g, '');
+      html = html.replace(/(<input type="hidden" name="access_key" value=")[^"]*(")/, `$1${key}$2`);
+    }
     pages.push({ url: ORIGIN + path, lastmod: null });
   }
 

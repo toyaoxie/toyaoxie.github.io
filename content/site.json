@@ -1,7 +1,6 @@
 {
   "name": "Yao Xie",
   "origin": "https://toyaoxie.github.io",
-  "email": "yao.xie@ucdconnect.ie",
   "replyPromise": "I reply to every qualified enquiry, usually within a few working days.",
   "links": {
     "linkedin": "https://www.linkedin.com/in/toyaoxie/",
@@ -17,5 +16,9 @@
   "verification": {
     "google": "",
     "bing": ""
+  },
+  "contactForm": {
+    "provider": "web3forms",
+    "accessKey": "8d61c43d-5688-4c2b-9df1-dc10a55557f4"
   }
 }
