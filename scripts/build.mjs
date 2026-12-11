@@ -103,7 +103,7 @@ const FOOTER = `<footer class="site-footer"><div class="footer-grid">
 
 // ---------- Per-page SEO (titles ~60 chars, descriptions ~155) ----------
 const PAGE_META = {
-  'index.html': { title: 'Yao Xie — AI & Digital Health Researcher and Product Builder', description: 'PhD researcher at University College Dublin working on AI in digital health, well-being and responsible AI. Research, AI prototypes, poetry and film. Open to roles.' },
+  'index.html': { title: 'Yao Xie — Research, Ventures, Technology & Arts', description: 'Yao Xie builds research-led ventures, AI-powered products and creative work across science, technology, business and the arts, from research and design to real-world adoption.' },
   'about.html': { title: 'About Yao Xie — Digital Health & Responsible AI Researcher', description: 'Background, publications, recognition and skills of Yao Xie: digital health and well-being research at UCD, AI governance, product building and creative work.' },
   'build.html': { title: 'Research & Projects — Yao Xie | Digital Health, AI, Well-being', description: 'Studies, frameworks and AI products by Yao Xie: a registered clinical trial, peer-reviewed research, ContextComm, Unstuck and ContextWell Lab initiatives.' },
   'write.html': { title: 'Poetry, Books & Film — Yao Xie | Arts & Publishing', description: 'Poetry collection, poetry film and soundtrack, and independent publishing by Yao Xie. Readings, screenings, translation and creative collaborations.' },
@@ -198,7 +198,7 @@ const PERSON = {
   name: 'Yao Xie',
   url: ORIGIN + '/',
   jobTitle: 'Researcher, AI product builder and founder',
-  description: 'Interdisciplinary researcher and founder working across AI, digital health, well-being, responsible AI governance and creative publishing.',
+  description: 'Interdisciplinary creator building research-led ventures, AI-powered products and creative work across science, technology, business and the arts.',
   affiliation: { '@type': 'CollegeOrUniversity', name: 'University College Dublin' },
   knowsLanguage: ['zh', 'en', 'th'],
   knowsAbout: ['Digital health', 'Artificial intelligence', 'Responsible AI governance', 'Well-being science', 'Public health', 'Healthcare communication', 'Poetry'],
