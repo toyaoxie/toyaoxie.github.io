@@ -569,3 +569,8 @@ main { display: block; }
 .affiliation-line { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: -.5rem 0 1.5rem; font-size: 14px; color: var(--ink-mid); }
 .affiliation-line .affiliation-badge { margin-top: 0; }
 .affiliation-line a { color: var(--accent); }
+
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.enquiry-form .optional { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink-soft); }
+#enquiryNote.is-error { color: #9a3b2e; }
+.enquiry-form button[disabled] { opacity: .6; cursor: not-allowed; }

@@ -303,24 +303,50 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && document
     if (project && form.elements.message && !form.elements.message.value) {
       form.elements.message.value = `I'm interested in: ${project.replace(/-/g, ' ')}\n\n`;
     }
-    form.addEventListener('submit', ev => {
+    const note = document.getElementById('enquiryNote');
+    const btn = form.querySelector('button[type="submit"]');
+    const say = (msg, ok) => { if (!note) return; note.textContent = msg; note.hidden = false; note.classList.toggle('is-error', !ok); };
+    const key = form.elements.access_key ? form.elements.access_key.value.trim() : '';
+    if (!key) {
+      if (btn) btn.disabled = true;
+      say('The form is not switched on yet. Please message me on LinkedIn for now.', false);
+      return;
+    }
+    form.addEventListener('submit', async ev => {
       ev.preventDefault();
       if (!form.reportValidity()) return;
+      if (form.elements.botcheck && form.elements.botcheck.checked) return;
       const f = form.elements;
-      const to = form.dataset.to;
-      const subject = `${f.type.value} — ${f.org.value || f.name.value}`;
       const val = n => (f[n] && f[n].value ? f[n].value.trim() : '');
-      const body = [
-        `Name: ${val('name')}`,
-        val('org') ? `Organisation: ${val('org')}` : '',
-        `About: ${val('type')}`,
-        project ? `Project: ${project}` : '',
-        '',
-        val('message'),
-      ].filter((l, i) => l !== '' || i === 4).join('\n');
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const note = document.getElementById('enquiryNote');
-      if (note) note.hidden = false;
+      const data = {
+        access_key: key,
+        subject: `${val('type')}: ${val('org') || val('name')} (via website)`,
+        from_name: 'toyaoxie.github.io',
+        name: val('name'),
+        email: val('email'),
+        replyto: val('email'),
+        organisation: val('org'),
+        about: val('type'),
+        message: val('message'),
+        botcheck: false,
+      };
+      if (project) data.project = project;
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || out.success === false) throw new Error(out.message || res.status);
+        form.reset();
+        say('Thank you. Your message has been sent, and I will reply by email.', true);
+      } catch (e) {
+        say('Sorry, the message could not be sent. Please try again in a moment, or message me on LinkedIn.', false);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Send message →'; }
+      }
     });
   };
 

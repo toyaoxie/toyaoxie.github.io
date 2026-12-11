@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Work With Yao Xie — Roles &amp; Collaborations in AI and Health</title>
 <meta name="description" content="Yao Xie is open to roles in AI and digital health, research and responsible AI, and to research collaborations, advisory work, speaking and creative projects.">
-<link rel="stylesheet" href="/assets/vendor/fonts.css"><link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css"><link rel="stylesheet" href="/assets/style.css?v=3a40378e03">
+<link rel="stylesheet" href="/assets/vendor/fonts.css"><link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css"><link rel="stylesheet" href="/assets/style.css?v=64a3efeb2b">
 <link rel="canonical" href="https://toyaoxie.github.io/work-with-me.html">
 <meta property="og:title" content="Work With Yao Xie — Roles &amp; Collaborations in AI and Health">
 <meta property="og:description" content="Yao Xie is open to roles in AI and digital health, research and responsible AI, and to research collaborations, advisory work, speaking and creative projects.">
@@ -52,13 +52,18 @@
 <article class="offer-card"><span class="tag">Creative</span><h3>Writing, film & publishing</h3><p>Readings, screenings, commissions, translation and publishing collaborations.</p><a class="offer-link" href="?type=Creative%20or%20publishing#enquire">Get in touch →</a></article>
 </div></section>
 
-<section id="enquire"><div class="enquiry-wrap"><div><p class="section-label">Get in touch</p><h2>Say hello.</h2><p class="lede">A short note is plenty. The form opens your own email app with the message ready to send; this site does not store anything you type.</p><p class="small-note">Or email <a href="mailto:yao.xie@ucdconnect.ie">yao.xie@ucdconnect.ie</a>, or message me on <a href="https://www.linkedin.com/in/toyaoxie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></div>
-<form id="enquiryForm" class="enquiry-form" data-to="yao.xie@ucdconnect.ie" action="mailto:yao.xie@ucdconnect.ie" method="post" enctype="text/plain">
+<section id="enquire"><div class="enquiry-wrap"><div><p class="section-label">Get in touch</p><h2>Say hello.</h2><p class="lede">A short note is plenty. Your message comes straight to my inbox, and I'll reply to the email address you give.</p><p class="small-note">You can also message me on <a href="https://www.linkedin.com/in/toyaoxie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p></div>
+<form id="enquiryForm" class="enquiry-form" action="https://api.web3forms.com/submit" method="post">
+<input type="hidden" name="access_key" value="8d61c43d-5688-4c2b-9df1-dc10a55557f4">
+<input type="hidden" name="subject" value="New message from toyaoxie.github.io">
+<input type="hidden" name="from_name" value="toyaoxie.github.io">
+<input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Your name<input name="name" required autocomplete="name" maxlength="120"></label>
-<label>Organisation<input name="org" autocomplete="organization" maxlength="160"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email" maxlength="200" placeholder="so I can reply"></label>
+<label class="full">Organisation (optional)<input name="org" autocomplete="organization" maxlength="160"></label>
 <label class="full">What is it about?<select name="type" required><option value="">Choose one</option><option>Job opportunity</option><option>Research collaboration</option><option>Advisory</option><option>Speaking or workshop</option><option>Pilot or co-design</option><option>Creative or publishing</option><option>Something else</option></select></label>
 <label class="full">Message<textarea name="message" rows="6" required maxlength="4000" placeholder="A few lines about the role or idea."></textarea></label>
-<div class="full form-actions"><button class="btn btn-primary" type="submit">Write the email →</button><p id="enquiryNote" class="small-note" hidden>Your email app should open with the message filled in. If nothing happened, email <a href="mailto:yao.xie@ucdconnect.ie">yao.xie@ucdconnect.ie</a> directly.</p></div>
+<div class="full form-actions"><button class="btn btn-primary" type="submit">Send message →</button><p id="enquiryNote" class="small-note" role="status" aria-live="polite" hidden></p></div>
 </form></div></section>
 </main>
 <footer class="site-footer"><div class="footer-grid">
@@ -66,4 +71,4 @@
 <div><p class="footer-h">Explore</p><a href="/about.html">About</a><a href="/build.html">Research &amp; Build</a><a href="/write.html">Arts &amp; Publishing</a><a href="/news.html">Insights &amp; Media</a><a href="/work-with-me.html">Work With Me</a></div>
 <div><p class="footer-h">Elsewhere</p><a href="https://scholar.google.com/citations?user=vvafNIAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://www.linkedin.com/in/toyaoxie/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@toyaoxie" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://toyaoxie.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a></div>
 <div><p class="footer-h">Newsletter</p><p>Essays and updates on AI, health, well-being and creative work.</p><a class="btn btn-primary btn-sm" href="https://toyaoxie.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free →</a></div>
-</div><div class="footer-base"><span>© 2026 Yao Xie</span><a href="/work-with-me.html#enquire">Get in touch →</a></div></footer><script src="/assets/site.js?v=3a40378e03"></script></body></html>
+</div><div class="footer-base"><span>© 2026 Yao Xie</span><a href="/work-with-me.html#enquire">Get in touch →</a></div></footer><script src="/assets/site.js?v=64a3efeb2b"></script></body></html>
