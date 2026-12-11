@@ -262,8 +262,11 @@ async function renderBuildPage() {
         a.href = `/initiatives/${item.slug}/`;
         a.innerHTML = `
           <div><span class="status">${item.status || ''}</span><h3>${item.title}</h3></div>
-          <p>${item.summary || ''}</p>
-          <span class="portfolio-card-link">Explore →</span>`;
+          <p>${item.overview || item.summary || ''}</p>
+          ${item.what ? `<div class="initiative-detail"><span class="portfolio-card-type">What I built</span><p>${item.what}</p></div>` : ''}
+          ${item.role ? `<p class="initiative-role"><strong>My role:</strong> ${item.role}</p>` : ''}
+          ${item.impactMetric && item.impactMetric.value ? `<p class="initiative-role"><strong>${item.impactMetric.value}</strong> ${item.impactMetric.label || ''}</p>` : ''}
+          <span class="portfolio-card-link">Read full introduction →</span>`;
         initiativesEl.appendChild(a);
       });
     }
